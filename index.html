@@ -3,168 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Oylik rasxodim</title>
-<meta name="claude:search" content="Oylik ish haqi va kundalik xarajatlarni hisoblaydigan o‘zbekcha sayt. Qoldiqni ko‘rsatadi va Excelga yuklaydi. A monthly budget and daily expense tracker.">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<title>Oybekning oylik rasxodi</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#eef3f0;--card:#fff;--ink:#12261f;--mute:#5c7068;--line:#cddbd4;--acc:#0b6b4f;--on:#fff;--bad:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1a16;--card:#162620;--ink:#e6f1ec;--mute:#93aaa0;--line:#2a4238;--acc:#4fc79b;--on:#06241a;--bad:#ff8a80}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1a16;--card:#162620;--ink:#e6f1ec;--mute:#93aaa0;--line:#2a4238;--acc:#4fc79b;--on:#06241a;--bad:#ff8a80}
+:root{color-scheme:light;--bg:#f3f4fb;--card:#fff;--ink:#161a2e;--mute:#6b7089;--line:#e3e5f0;--acc:#5b4cf0}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d0f1a;--card:#181b2b;--ink:#eef0ff;--mute:#9297b5;--line:#2a2e45;--acc:#8b7dff}}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Golos Text",system-ui,sans-serif}
-main{max-width:520px;margin:auto;padding:20px 16px}
-h1{font:600 22px/1.3 Unbounded,system-ui,sans-serif;margin:8px 0 16px}
-form{display:grid;gap:10px;margin-bottom:20px}
-label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-input,button{font:inherit;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;min-width:0}
-button{background:var(--acc);color:var(--on);border:0;font-weight:600;cursor:pointer}
-button.q{background:none;color:var(--acc);border:1px solid var(--line);width:auto;padding:8px 12px}
-.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
-.bal{border-block:3px double var(--acc);padding:14px 0;margin:16px 0}
-.bal b{display:block;font:600 clamp(26px,9vw,40px)/1.25 Unbounded,system-ui,sans-serif;overflow-wrap:anywhere}
-.neg{color:var(--bad)}
-ul{list-style:none;padding:0;margin:0 0 20px}
-li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-li span{flex:1;overflow-wrap:anywhere}li.day{font-weight:600;color:var(--mute);justify-content:space-between}
-#msg{min-height:1.4em;color:var(--bad)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 Manrope,system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:19px;font-weight:800;margin:0}
+input,button{font:inherit;width:100%;min-width:0;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button{border:0;background:var(--acc);color:#fff;font-weight:700}
+button.s{width:auto;padding:8px 14px;background:var(--card);color:var(--acc)}
+.hero{margin:16px 0;padding:22px;border-radius:26px;color:#fff;background:linear-gradient(135deg,#5b4cf0,#a43fd0 60%,#e8588a);box-shadow:0 14px 30px #5b4cf044}
+.hero b{display:block;font-size:clamp(28px,10vw,42px);font-weight:800;overflow-wrap:anywhere;margin:4px 0 14px}
+.bar{height:8px;border-radius:8px;background:#ffffff40;overflow:hidden;margin-bottom:10px}.bar i{display:block;height:100%;background:#fff}
+.card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:14px;display:grid;gap:10px}
+.item span{flex:1;overflow-wrap:anywhere}.item small{display:block;color:var(--mute)}
+.item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+#msg{color:#e0445f;margin:8px 0;min-height:1.4em}
 </style>
 </head>
 <body>
 <main>
+<div class="row"><h1>Oybekning oylik rasxodi</h1><button class="s" id="mode">Kirish</button></div>
 <p id="msg" role="status">Yuklanmoqda…</p>
-
-<section id="auth" hidden>
-  <h1>Oybekning oylik rasxodi</h1>
-  <form id="authForm">
-    <label>Login <input id="login" required autocomplete="username"></label>
-    <label>Parol <input id="pass" type="password" required minlength="4" autocomplete="current-password"></label>
-    <button id="authBtn">Kirish</button>
-  </form>
-  <button class="q" id="forgot" type="button" hidden>Parolni unutdim</button>
-</section>
-
-<section id="app" hidden>
-  <div class="row"><h1>OYLIK RASXODIM</h1><button class="q" id="out">Chiqish</button></div>
-  <label>Oy <input type="month" id="month"></label>
-  <div class="bal">Qolgan pul<b id="left"></b><span id="sum"></span></div>
-  <form id="salForm">
-    <label>1 oylik ish haqim (so‘m) <input id="salary" type="number" min="0" inputmode="numeric" required></label>
+<form id="auth" class="card" hidden>
+  <input id="login" placeholder="Login" required autocomplete="username">
+  <input id="pass" type="password" placeholder="Parol" required autocomplete="current-password">
+  <button>Kirish</button>
+</form>
+<input type="month" id="month">
+<div class="hero">Qolgan pul<b id="left">—</b><div class="bar"><i id="bar"></i></div><div id="sum"></div></div>
+<div id="edit" hidden>
+  <form id="salForm" class="card">
+    <input id="salary" type="number" min="0" inputmode="numeric" placeholder="1 oylik ish haqim (so‘m)" required>
     <button>Oylikni saqlash</button>
   </form>
-  <form id="expForm">
-    <label>Sana <input id="date" type="date" required></label>
-    <label>Nimaga ishlatdim <input id="what" required maxlength="100" placeholder="Masalan: tushlik"></label>
-    <label>Qancha (so‘m) <input id="amount" type="number" min="1" inputmode="numeric" required></label>
+  <form id="expForm" class="card">
+    <input id="date" type="date" required>
+    <input id="what" placeholder="Nimaga ishlatdim?" maxlength="100" required>
+    <input id="amount" type="number" min="1" inputmode="numeric" placeholder="Qancha? (so‘m)" required>
     <button>Xarajatni saqlash</button>
   </form>
-  <ul id="list"></ul>
-  <button id="excel">Excelga yuklash</button>
-</section>
+</div>
+<div class="card" id="list"></div>
+<button id="excel">Excelga yuklash</button>
 </main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
+// ===== FIREBASE MA'LUMOTLARINGIZNI SHU YERGA QO'YING =====
+const CONFIG = {
+  apiKey: "AIzaSyAfltRwiYCne2t2V7S2-yaW4mB9_whozQ4",
+  authDomain: "kundalk-21c67.firebaseapp.com",
+  databaseURL: "https://kundalk-21c67-default-rtdb.firebaseio.com",
+  projectId: "kundalk-21c67",
+  appId: "1:636969842836:web:ab7f28fb52eb71553c9c81"
+};
+// ========================================================
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' so‘m';
-const pad=n=>String(n).padStart(2,'0');
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-let data={auth:null,sal:{},exp:{}},store,downloads=null;
+const d=new Date(),today=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let data={},owner=false,ref,auth;
+$('month').value=today.slice(0,7);$('date').value=today;
 
-function localStore(){
-  const save=()=>localStorage.setItem('rasxod',JSON.stringify(data));
-  try{Object.assign(data,JSON.parse(localStorage.getItem('rasxod'))||{})}catch(e){}
-  return {put:async(k,id,v)=>{if(k==='auth')data.auth=v;else data[k][id]=v;save()},
-          del:async id=>{delete data.exp[id];save()}};
-}
-async function init(){
-  let db=null,uid=null;
-  if(window.claude&&claude.use){
-    const user=await claude.use('user');db=await claude.use('db');
-    downloads=await claude.use('downloads');
-    uid=user&&await user.id();
-  }
-  if(db&&uid){
-    const base='data/users/'+uid;
-    const a=await db.doc(base+'/auth').get();
-    data.auth=a.exists?a.data():null;
-    for(const k of ['sal','exp']){
-      const s=await db.collection(base+'/lists/'+k).get();
-      s.docs.forEach(d=>data[k][d.id]=d.data());
-    }
-    store={put:async(k,id,v)=>{await db.doc(k==='auth'?base+'/auth':base+'/lists/'+k+'/'+id).set(v);if(k==='auth')data.auth=v;else data[k][id]=v},
-           del:async id=>{await db.doc(base+'/lists/exp/'+id).delete();delete data.exp[id]}};
-  }else store=localStore();
-  $('msg').textContent='';showAuth();
-}
-function showAuth(){
-  $('app').hidden=true;$('auth').hidden=false;
-  $('authBtn').textContent=data.auth?'Kirish':'Login va parol yaratish';
-  $('forgot').hidden=!data.auth;
-  $('authForm').reset();
-}
-async function hash(s){
-  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
-  return Array.from(new Uint8Array(b),x=>pad(x.toString(16))).join('');
-}
-async function safe(fn){
-  $('msg').textContent='';
-  try{await fn()}catch(e){$('msg').textContent='Saqlanmadi. Internetni tekshirib, qayta urinib ko‘ring.'}
-}
-$('authForm').onsubmit=e=>{e.preventDefault();safe(async()=>{
-  const login=$('login').value.trim(),h=await hash(login+'\n'+$('pass').value);
-  if(!data.auth)await store.put('auth','auth',{login,h});
-  else if(data.auth.h!==h){$('msg').textContent='Login yoki parol noto‘g‘ri.';return}
-  $('auth').hidden=true;$('app').hidden=false;
-  $('month').value=today().slice(0,7);$('date').value=today();render();
-})};
-let armed=false;
-$('forgot').onclick=()=>{
-  if(!armed){armed=true;$('forgot').textContent='Yangi parol qo‘yish uchun yana bosing';return}
-  armed=false;$('forgot').textContent='Parolni unutdim';data.auth=null;showAuth();
-};
-$('out').onclick=showAuth;
-const rows=()=>Object.entries(data.exp).filter(([,x])=>x.date.startsWith($('month').value)).sort((a,b)=>b[1].date.localeCompare(a[1].date)||b[0]-a[0]);
-const totals=()=>{const s=(data.sal[$('month').value]||{}).v||0,t=rows().reduce((n,[,x])=>n+x.amount,0);return{s,t,left:s-t}};
-function el(tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
+const rows=()=>Object.entries(data.exp||{}).filter(([,x])=>x.date.startsWith($('month').value)).sort((a,b)=>b[1].date.localeCompare(a[1].date)||b[0].localeCompare(a[0]));
+const totals=()=>{const s=((data.sal||{})[$('month').value]||{}).v||0,t=rows().reduce((n,[,x])=>n+x.amount,0);return{s,t,left:s-t}};
+function el(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
 function render(){
   const{s,t,left}=totals();
-  $('left').textContent=fmt(left);$('left').className=left<0?'neg':'';
-  $('sum').textContent='Oylik: '+fmt(s)+'. Sarflandi: '+fmt(t)+'.';
-  $('salary').value=s||'';
+  $('left').textContent=fmt(left);
+  $('bar').style.width=Math.min(100,s?t/s*100:0)+'%';
+  $('sum').textContent='Oylik: '+fmt(s)+' · Sarflandi: '+fmt(t);
   const list=$('list');list.textContent='';
-  let day='';
   for(const[id,x]of rows()){
-    if(x.date!==day){
-      day=x.date;
-      const h=el('li','','day');
-      h.append(el('b',day.split('-').reverse().join('.')),el('b',fmt(rows().filter(r=>r[1].date===day).reduce((n,r)=>n+r[1].amount,0))));
-      list.append(h);
+    const item=el('div',''),name=el('span',x.what);item.className='item';
+    name.append(el('small',x.date.split('-').reverse().join('.')));
+    item.append(name,el('b',fmt(x.amount)));
+    if(owner){
+      const b=el('button','✕');b.className='s';
+      b.onclick=()=>{if(b.textContent==='✕')b.textContent='O‘chirish?';else save(ref.child('exp/'+id).remove())};
+      item.append(b);
     }
-    const li=el('li',''),b=el('button','O‘chirish','q');
-    b.onclick=()=>{if(b.textContent==='O‘chirish'){b.textContent='Aniqmi?';return}safe(async()=>{await store.del(id);render()})};
-    li.append(el('span',x.what),el('b',fmt(x.amount)),b);list.append(li);
+    list.append(item);
   }
-  if(!day)list.append(el('li','Bu oyda xarajat yo‘q. Birinchisini yuqorida yozing.'));
+  if(!list.firstChild)list.textContent='Bu oyda xarajat yo‘q.';
 }
-$('month').onchange=render;
-$('salForm').onsubmit=e=>{e.preventDefault();safe(async()=>{await store.put('sal',$('month').value,{v:+$('salary').value});render()})};
-$('expForm').onsubmit=e=>{e.preventDefault();safe(async()=>{
-  const x={date:$('date').value,what:$('what').value.trim(),amount:+$('amount').value};
-  await store.put('exp',String(Date.now()),x);
-  $('month').value=x.date.slice(0,7);$('what').value='';$('amount').value='';render();
-})};
-$('excel').onclick=async()=>{
-  try{
-    const m=$('month').value,{s,t,left}=totals();
-    const aoa=[['Sana','Nimaga ishlatildi','Summa (so‘m)'],...rows().reverse().map(([,x])=>[x.date,x.what,x.amount]),[],['','Oylik ish haqi',s],['','Jami xarajat',t],['','Qolgan pul',left]];
-    const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:12},{wch:32},{wch:16}];
-    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,m||'Rasxod');
-    const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
-    const filename='rasxod-'+m+'.xlsx',blob=new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-    if(downloads)await downloads.save({filename,data:blob});
-    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click()}
-  }catch(e){$('msg').textContent='Excel fayl yuklanmadi. Qayta urinib ko‘ring.';scrollTo(0,0)}
+const save=p=>p.then(()=>$('msg').textContent='').catch(()=>$('msg').textContent='Saqlanmadi. Internet va Firebase qoidalarini tekshiring.');
+try{
+  firebase.initializeApp(CONFIG);
+  auth=firebase.auth();ref=firebase.database().ref('rasxod');
+  ref.on('value',s=>{data=s.val()||{};$('msg').textContent='';render()},()=>$('msg').textContent='Ma’lumot o‘qilmadi. Firebase qoidalarini tekshiring.');
+  auth.onAuthStateChanged(u=>{
+    owner=!!u;$('edit').hidden=!owner;$('auth').hidden=true;
+    $('mode').textContent=owner?'Chiqish':'Kirish';render();
+  });
+}catch(e){$('msg').textContent='Firebase sozlanmagan: CONFIG qismini to‘ldiring.'}
+$('mode').onclick=()=>{if(owner)auth.signOut();else $('auth').hidden=!$('auth').hidden};
+$('auth').onsubmit=e=>{e.preventDefault();
+  auth.signInWithEmailAndPassword($('login').value.trim()+'@rasxod.uz',$('pass').value)
+    .then(()=>{$('pass').value='';$('msg').textContent=''})
+    .catch(()=>$('msg').textContent='Login yoki parol noto‘g‘ri.');
 };
-init().catch(()=>$('msg').textContent='Ma’lumotlar yuklanmadi. Sahifani qayta oching.');
+$('month').onchange=render;
+$('salForm').onsubmit=e=>{e.preventDefault();save(ref.child('sal/'+$('month').value).set({v:+$('salary').value}));$('salary').value=''};
+$('expForm').onsubmit=e=>{e.preventDefault();
+  const x={date:$('date').value,what:$('what').value.trim(),amount:+$('amount').value};
+  $('month').value=x.date.slice(0,7);
+  save(ref.child('exp').push(x));$('what').value='';$('amount').value='';
+};
+$('excel').onclick=()=>{
+  const{s,t,left}=totals();
+  const ws=XLSX.utils.aoa_to_sheet([['Sana','Nimaga ishlatildi','Summa'],...rows().reverse().map(([,x])=>[x.date,x.what,x.amount]),[],['','Oylik',s],['','Jami xarajat',t],['','Qolgan pul',left]]);
+  ws['!cols']=[{wch:12},{wch:32},{wch:16}];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Rasxod');
+  XLSX.writeFile(wb,'rasxod-'+$('month').value+'.xlsx');
+};
 </script>
 </body>
 </html>
