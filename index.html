@@ -38,13 +38,13 @@ button.s{width:auto;padding:8px 14px;background:var(--card);color:var(--acc)}
 <div class="hero">Qolgan pul<b id="left">—</b><div class="bar"><i id="bar"></i></div><div id="sum"></div></div>
 <div id="edit" hidden>
   <form id="salForm" class="card">
-    <input id="salary" type="number" min="0" inputmode="numeric" placeholder="1 oylik ish haqim (so‘m)" required>
+    <input id="salary" class="num" type="text" inputmode="numeric" autocomplete="off" placeholder="1 oylik ish haqim (so‘m)" required>
     <button>Oylikni saqlash</button>
   </form>
   <form id="expForm" class="card">
     <input id="date" type="date" required>
     <input id="what" placeholder="Nimaga ishlatdim?" maxlength="100" required>
-    <input id="amount" type="number" min="1" inputmode="numeric" placeholder="Qancha? (so‘m)" required>
+    <input id="amount" class="num" type="text" inputmode="numeric" autocomplete="off" placeholder="Qancha? (so‘m)" required>
     <button>Xarajatni saqlash</button>
   </form>
 </div>
@@ -70,6 +70,10 @@ const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' so‘m';
 const d=new Date(),today=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let data={},owner=false,ref,auth;
 $('month').value=today.slice(0,7);$('date').value=today;
+const num=v=>+v.replace(/\D/g,'');
+document.querySelectorAll('.num').forEach(i=>i.oninput=()=>{
+  i.value=i.value.replace(/\D/g,'').slice(0,12).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+});
 
 const rows=()=>Object.entries(data.exp||{}).filter(([,x])=>x.date.startsWith($('month').value)).sort((a,b)=>b[1].date.localeCompare(a[1].date)||b[0].localeCompare(a[0]));
 const totals=()=>{const s=((data.sal||{})[$('month').value]||{}).v||0,t=rows().reduce((n,[,x])=>n+x.amount,0);return{s,t,left:s-t}};
@@ -110,9 +114,10 @@ $('auth').onsubmit=e=>{e.preventDefault();
     .catch(()=>$('msg').textContent='Login yoki parol noto‘g‘ri.');
 };
 $('month').onchange=render;
-$('salForm').onsubmit=e=>{e.preventDefault();save(ref.child('sal/'+$('month').value).set({v:+$('salary').value}));$('salary').value=''};
+$('salForm').onsubmit=e=>{e.preventDefault();save(ref.child('sal/'+$('month').value).set({v:num($('salary').value)}));$('salary').value=''};
 $('expForm').onsubmit=e=>{e.preventDefault();
-  const x={date:$('date').value,what:$('what').value.trim(),amount:+$('amount').value};
+  const x={date:$('date').value,what:$('what').value.trim(),amount:num($('amount').value)};
+  if(!x.amount){$('msg').textContent='Summani kiriting.';return}
   $('month').value=x.date.slice(0,7);
   save(ref.child('exp').push(x));$('what').value='';$('amount').value='';
 };
