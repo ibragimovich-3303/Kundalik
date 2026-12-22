@@ -23,9 +23,22 @@ button.s{width:auto;padding:8px 14px;background:var(--card);color:var(--acc)}
 .item span{flex:1;overflow-wrap:anywhere}.item small{display:block;color:var(--mute)}
 .item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 #msg{color:#e0445f;margin:8px 0;min-height:1.4em}
+#intro{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:14px;background:linear-gradient(135deg,#5b4cf0,#a43fd0 60%,#e8588a);color:#fff;text-align:center;transition:opacity .6s,visibility .6s}
+#intro.off{opacity:0;visibility:hidden}
+#intro .coin{font-size:72px;animation:pop 1.2s cubic-bezier(.3,1.6,.5,1) both,float 2s ease-in-out 1.2s infinite}
+#intro h2{margin:0;font-size:24px;font-weight:800;animation:up .7s .5s both}
+#intro p{margin:0;opacity:.85;animation:up .7s .8s both}
+#intro .ln{width:140px;height:4px;border-radius:4px;background:#ffffff40;overflow:hidden;animation:up .5s 1s both}
+#intro .ln i{display:block;height:100%;background:#fff;animation:fill 1.6s 1s both}
+@keyframes pop{from{transform:scale(0) rotate(-180deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes up{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fill{from{width:0}to{width:100%}}
+@media (prefers-reduced-motion:reduce){#intro *{animation:none!important}}
 </style>
 </head>
 <body>
+<div id="intro"><div class="coin">💰</div><h2>Oybekning oylik rasxodi</h2><p>Pulingiz hisobda</p><div class="ln"><i></i></div></div>
 <main>
 <div class="row"><h1>Oybekning oylik rasxodi</h1><button class="s" id="mode">Kirish</button></div>
 <p id="msg" role="status">Yuklanmoqda…</p>
@@ -66,6 +79,8 @@ const CONFIG = {
 };
 // ========================================================
 const $=id=>document.getElementById(id);
+const hideIntro=()=>$('intro').classList.add('off');
+$('intro').onclick=hideIntro;setTimeout(hideIntro,2800);
 const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' so‘m';
 const d=new Date(),today=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let data={},owner=false,ref,auth;
