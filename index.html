@@ -80,6 +80,7 @@ body:not(.owner) #auth:not([hidden]){position:fixed;inset:0;z-index:90;margin:0;
 body:not(.owner) #auth>*{width:100%;max-width:340px}body:not(.owner) #auth .lk{width:92px;height:92px;border-radius:24px;box-shadow:0 12px 30px #0006}body:not(.owner) #auth .lt{margin:6px 0 0;text-align:center;font-size:22px}body:not(.owner) #auth .ls{margin:0 0 8px;text-align:center;opacity:.8}body:not(.owner) #auth .lk{width:92px}
 body:not(.owner) #auth button:not(#eye){background:#fff;color:#2a37a8}body:not(.owner) #auth .err{color:#ffd0d8;text-align:center}
 .lk,.lt,.ls{display:none}body:not(.owner) #auth .lk,body:not(.owner) #auth .lt,body:not(.owner) #auth .ls{display:block}
+.chr{display:flex;align-items:flex-end;gap:8px;height:150px;padding:6px 2px 0}.chr .bc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}.chr .bs{display:flex;align-items:flex-end;gap:3px;width:100%;flex:1;justify-content:center}.chr .b1,.chr .b2{width:42%;max-width:26px;border-radius:6px 6px 2px 2px;min-height:2px}.chr .b1{background:#3b4cca}.chr .b2{background:#f59e0b}.chr .bl{font-size:11px;margin-top:5px;opacity:.75}.chr .bv{font-size:10px;opacity:.8;margin-bottom:3px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -145,6 +146,8 @@ body:not(.owner) #auth button:not(#eye){background:#fff;color:#2a37a8}body:not(.
   <button type="button" class="s" id="oClr">Belgini olib tashlash</button>
   <div class="ot"><h4>⏱ Qo‘shimcha ish soati</h4><div class="g2"><input id="oOh" inputmode="decimal" autocomplete="off" placeholder="Necha soat? 1,5 yoki 1:30"><input id="oOr" class="num" inputmode="numeric" autocomplete="off" placeholder="Soatiga (so‘m)"></div><div class="g2"><button type="button" id="oOk">Soatni yozish</button><button type="button" class="s" id="oOx">Olib tashlash</button></div></div><p id="oMsg" class="err"></p></div>
  <div class="card"><h3>📊 Oylik hisob</h3><div id="oCalc"></div></div>
+ <div class="card"><h3>📈 So‘nggi 6 oy</h3><div id="oChart" class="chr"></div><div class="lg"><span><u style="background:#3b4cca"></u>Hisoblangan oylik</span><span><u style="background:#f59e0b"></u>Olingan avans</span></div></div>
+ <div class="card"><h3>📤 Hisobot va zaxira</h3><p class="mut" style="margin:0 0 10px;font-size:13px">Oy hisobotini ulashing yoki barcha yozuvlaringizni Excel faylga saqlab qo‘ying.</p><div class="g2"><button type="button" class="s" id="rpShare">📨 Oy hisoboti</button><button type="button" class="s" id="rpCsv">💾 Excel (zaxira)</button></div><div id="rpMsg" class="mut" style="font-size:13px;margin-top:8px"></div></div>
  <form id="avForm" class="card"><h3>💸 Avans oldim</h3><input id="avDate" type="date" required><input id="avAmt" class="num" inputmode="numeric" autocomplete="off" placeholder="Qancha? (so‘m)" required><input id="avNote" placeholder="Izoh (ixtiyoriy)" maxlength="60"><button>Avansni yozish</button><div id="avList"></div></form>
  <form id="spForm" class="card"><h3>🧾 Avansdan qilgan xarajatlarim</h3><div id="spInfo" class="spi"></div><input id="spDate" type="date" required><input id="spWhat" placeholder="Nimaga ishlatdim?" maxlength="100" required><input id="spAmt" class="num" inputmode="numeric" autocomplete="off" placeholder="Qancha? (so‘m)" required><button>Xarajatni yozish</button><div id="spList"></div></form>
 </div>
@@ -296,8 +299,28 @@ function oRender(){
   const c=$('oCalc');c.textContent='';c.append(kv('Ishlagan kun',String(+days.toFixed(2))),kv('Kunlik ish haqi',fmt(earn)),kv('Qo‘shimcha soat ('+(+otH.toFixed(2))+' soat)',fmt(otE)),kv('Jami hisoblangan',fmt(tot),'big'),kv('Olingan avans','− '+fmt(avT),'r'),kv('Avans ayirilgach qoladi',fmt(tot-avT),'big '+(tot-avT<0?'r':'g')));
   $('spInfo').textContent='Avans: '+fmt(avT)+' · Ishlatildi: '+fmt(spT)+' · Avansdan qoldi: '+fmt(avT-spT);
   const row=(list,k)=>{const L=$(k==='avs'?'avList':'spList');L.textContent='';list.forEach(([id,x])=>{const r=document.createElement('div');r.className='item';const s=document.createElement('span');s.append(el('b',fmt(+x.amount||0)));const sm=document.createElement('small');sm.textContent=dmy(x.date)+(x.note?' · '+x.note:'')+(x.what?' · '+x.what:'');s.append(sm);const b=document.createElement('button');b.type='button';b.className='x';b.textContent='✕';b.onclick=()=>{if(confirm('O‘chiraymi?'))save(ref.child(k+'/'+id).remove())};r.append(s,b);L.append(r)});if(!list.length)L.textContent='Bu oyda yozuv yo‘q.'};
-  row(av,'avs');row(sp,'xrj');
+  row(av,'avs');row(sp,'xrj');oChart();
 }
+const ms=mk=>{const A=data.att||{},O=data.ovt||{};let days=0,hrs=0,earn=0,otH=0,otE=0;
+  Object.keys(A).filter(k=>k.slice(0,7)===mk).forEach(k=>{const v=A[k].h?(+A[k].h)/WH:(parseFloat(A[k].v)||0);days+=v;hrs+=A[k].h?+A[k].h:v*WH;earn+=v*(+A[k].r||0)});
+  Object.keys(O).filter(k=>k.slice(0,7)===mk).forEach(k=>{otH+=+O[k].h||0;otE+=(+O[k].h||0)*(+O[k].r||0)});
+  const sm=o=>Object.values(o||{}).filter(x=>String(x.date).slice(0,7)===mk).reduce((s,x)=>s+(+x.amount||0),0);
+  return{days:+days.toFixed(2),hrs:+hrs.toFixed(1),earn,otH:+otH.toFixed(2),otE,tot:earn+otE,av:sm(data.avs),sp:sm(data.xrj)}};
+const short=n=>n>=1e6?(+(n/1e6).toFixed(1))+' mln':n>=1e3?Math.round(n/1e3)+' ming':String(Math.round(n));
+function oChart(){const c=$('oChart');if(!c)return;c.textContent='';const L=[];for(let i=5;i>=0;i--){let y=OYr,m=OMo-i;while(m<0){m+=12;y--}L.push([y+'-'+p2(m+1),m])}
+  const R=L.map(([k,m])=>[m,ms(k)]),mx=Math.max(1,...R.map(([m,x])=>Math.max(x.tot,x.av)));
+  R.forEach(([m,x],i)=>{const d=document.createElement('div');d.className='bc';d.innerHTML='<div class="bv"></div><div class="bs"><i class="b1"></i><i class="b2"></i></div><div class="bl"></div>';
+    d.querySelector('.bv').textContent=x.tot?short(x.tot):'';d.querySelector('.b1').style.height=Math.max(2,x.tot/mx*100)+'%';d.querySelector('.b2').style.height=Math.max(2,x.av/mx*100)+'%';d.querySelector('.bl').textContent=MN[m].slice(0,3);if(i===5)d.querySelector('.bl').style.fontWeight='700';c.append(d)})}
+const monthText=()=>{const mk=OYr+'-'+p2(OMo+1),x=ms(mk);return 'Oylik hisobot — '+MN[OMo]+' '+OYr+'\n'+'Ishlagan kun: '+x.days+'\nIsh soati: '+x.hrs+'\nKunlik ish haqi: '+fmt(x.earn)+'\nQo‘shimcha ('+x.otH+' soat): '+fmt(x.otE)+'\nJami hisoblangan: '+fmt(x.tot)+'\nOlingan avans: '+fmt(x.av)+'\nAvans ayirilgach qoladi: '+fmt(x.tot-x.av)+'\nAvansdan ishlatildi: '+fmt(x.sp)+'\nAvansdan qoldi: '+fmt(x.av-x.sp)};
+function oCsv(){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',R=[['Bo‘lim','Sana','Holat / izoh','Soat','Stavka','Summa']];
+  Object.keys(data.att||{}).sort().forEach(k=>{const a=data.att[k],v=a.h?(+a.h)/WH:(parseFloat(a.v)||0);R.push(['Davomat',k,a.v==='1'?'Keldi':a.v==='0'?'Kelmadi':'Yarim',a.h||(a.v==='1'?WH:a.v==='0'?0:WH/2),a.r||'',Math.round(v*(+a.r||0))])});
+  Object.keys(data.ovt||{}).sort().forEach(k=>{const o=data.ovt[k];R.push(['Qo‘shimcha',k,'',o.h,o.r,Math.round((+o.h||0)*(+o.r||0))])});
+  Object.values(data.avs||{}).sort((a,b)=>String(a.date).localeCompare(b.date)).forEach(x=>R.push(['Avans',x.date,x.note||'','','',x.amount]));
+  Object.values(data.xrj||{}).sort((a,b)=>String(a.date).localeCompare(b.date)).forEach(x=>R.push(['Avansdan xarajat',x.date,x.what||'','','',x.amount]));
+  return '\ufeff'+R.map(r=>r.map(q).join(';')).join('\r\n')}
+$('rpShare').onclick=async()=>{const t=monthText(),m=$('rpMsg');try{if(navigator.share){await navigator.share({text:t});m.textContent='';return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t);m.textContent='Hisobot nusxalandi. Istalgan joyga qo‘yishingiz mumkin.'}catch(e){m.textContent=t}};
+$('rpCsv').onclick=()=>{const m=$('rpMsg');try{const b=new Blob([oCsv()],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kundalik-zaxira-'+tdy()+'.csv';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);m.textContent='Fayl yuklab olindi. Excel yoki Google Sheets’da ochasiz.'}catch(e){m.textContent='Yuklab bo‘lmadi.'}};
 function oHours(s){s=String(s).trim().replace(',','.');let h;if(s.includes(':')){const p=s.split(':');h=(+p[0])+(+p[1]||0)/60}else h=+s;return h>0&&h<=24?+h.toFixed(2):NaN}
 function oMark(v,h){
   const m=$('oMsg');if(!ref||!owner)return;const r=num($('oRate').value),o={v:v};
