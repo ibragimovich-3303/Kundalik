@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Oybekning oylik rasxodi</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#5b4cf0">
+<meta name="theme-color" content="#3b4cca">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -20,6 +20,8 @@ input,select,button{font:inherit;width:100%;min-width:0;padding:13px 14px;border
 button{border:0;background:var(--acc);color:#fff;font-weight:700}
 button.s{width:auto;padding:8px 14px;background:var(--card);color:var(--acc);border:1px solid var(--line)}
 body:not(.owner) .own{display:none}
+body:not(.owner) main>*{display:none}body:not(.owner) main>.row,body:not(.owner) main>#msg,body:not(.owner) main>#auth{display:revert}
+.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mk button{padding:12px 4px}.mk .no{background:#e0445f}.mk .hf{background:#f0a020}
 .pw{position:relative}.pw input{padding-right:54px}
 .pw button{position:absolute;right:5px;top:5px;bottom:5px;width:44px;padding:0;background:none;font-size:20px}
 .hero{margin:16px 0;padding:22px;border-radius:26px;color:#fff;background:linear-gradient(135deg,#5b4cf0,#a43fd0 60%,#e8588a);box-shadow:0 14px 30px #5b4cf044}
@@ -46,25 +48,55 @@ body:not(.owner) .own{display:none}
 @keyframes up{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
 @keyframes fill{from{width:0}to{width:100%}}
 @media (prefers-reduced-motion:reduce){#intro *{animation:none!important}}
+
+:root{--acc:#3b4cca;--acc2:#6b5bff;--ok:#16a34a;--half:#f59e0b;--no:#e0445f}
+@media (prefers-color-scheme:dark){:root{--acc:#8b93ff;--acc2:#a99bff}}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.hero{background:linear-gradient(135deg,#1e2a78,#3b4cca 55%,#6b5bff)!important;box-shadow:0 14px 30px #3b4cca44!important}
+#intro{background:linear-gradient(135deg,#0e1640,#3b4cca 70%,#6b5bff)!important}
+button{transition:transform .12s,opacity .12s}button:active{transform:scale(.97)}
+.card{box-shadow:0 1px 2px rgba(20,24,60,.05),0 8px 24px rgba(20,24,60,.05)}
+summary{font-weight:800;cursor:pointer;font-size:16px}
+.hero2{margin:6px 0 14px;padding:22px;border-radius:26px;color:#fff;background:linear-gradient(135deg,#0e1640,#3b4cca 60%,#6b5bff);box-shadow:0 14px 30px #3b4cca44}
+.hero2 span{font-size:14px;opacity:.85}.hero2 b{display:block;font-size:clamp(28px,10vw,40px);font-weight:800;margin:4px 0 8px;overflow-wrap:anywhere}.hsub{font-size:14px;opacity:.9;display:flex;gap:14px;flex-wrap:wrap}
+.cal .ar{padding:6px 16px;font-size:20px;line-height:1}.cal h3{text-transform:capitalize}
+.wk,.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.wk i{font-style:normal;font-size:12px;color:var(--mute);font-weight:700}
+.cg button{aspect-ratio:1;padding:0;border-radius:12px;background:var(--bg);color:var(--ink);font-weight:700;border:2px solid transparent;position:relative}
+.cg button.e{visibility:hidden}.cg button.k{background:var(--ok);color:#fff}.cg button.y{background:var(--half);color:#fff}.cg button.n{background:var(--no);color:#fff}
+.cg button.t{border-color:var(--acc)}.cg button.s1{outline:3px solid var(--acc2);outline-offset:1px}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute)}.lg u{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;text-decoration:none}.d1{background:var(--ok)}.d2{background:var(--half)}.d3{background:var(--no)}
+.ost{font-weight:800}.lb{display:grid;gap:6px;font-size:13px;color:var(--mute);font-weight:700}
+.ot{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}.ot h4{margin:0;font-size:15px}.cg button.o::after{content:"";position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:#7c3aed;box-shadow:0 0 0 2px var(--card)}
+.err{color:var(--no);margin:0;min-height:1.2em}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.kv:last-child{border:0}.kv b{text-align:right}.kv.big b{font-size:18px}.kv .g{color:var(--ok)}.kv .r{color:var(--no)}
+.spi{background:var(--bg);border-radius:14px;padding:10px 12px;font-size:14px}
+.x{width:auto;padding:4px 10px;background:none;color:var(--no);font-size:18px}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;gap:10px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(20,24,60,.06)}
+#nav button{flex:1;max-width:220px;display:grid;justify-items:center;gap:2px;padding:7px 4px;background:none;color:var(--mute);font-size:12px;font-weight:800;border-radius:14px}
+#nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#nav button.on{color:var(--acc);background:var(--bg)}
+body:not(.owner) #nav{display:none}
+body:not(.owner) #auth:not([hidden]){position:fixed;inset:0;z-index:90;margin:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:28px;background:linear-gradient(160deg,#0e1640,#3b4cca 70%,#6b5bff);box-shadow:none;color:#fff}
+body:not(.owner) #auth>*{width:100%;max-width:340px}body:not(.owner) #auth .lk{width:92px;height:92px;border-radius:24px;box-shadow:0 12px 30px #0006}body:not(.owner) #auth .lt{margin:6px 0 0;text-align:center;font-size:22px}body:not(.owner) #auth .ls{margin:0 0 8px;text-align:center;opacity:.8}body:not(.owner) #auth .lk{width:92px}
+body:not(.owner) #auth button:not(#eye){background:#fff;color:#2a37a8}body:not(.owner) #auth .err{color:#ffd0d8;text-align:center}
+.lk,.lt,.ls{display:none}body:not(.owner) #auth .lk,body:not(.owner) #auth .lt,body:not(.owner) #auth .ls{display:block}
 </style>
 </head>
 <body>
-<div id="intro"><div class="coin">💰</div><h2>Oybekning oylik rasxodi</h2><p>Pulingiz hisobda</p><div class="ln"><i></i></div></div>
+<div id="intro"><div class="coin"><img src="icon-192.png" alt="" style="width:96px;height:96px;border-radius:24px;box-shadow:0 12px 30px #0006"></div><h2>Oybekning oylik rasxodi</h2><p>Pulingiz hisobda</p><div class="ln"><i></i></div></div>
 <main>
 <div class="row"><h1>Oybekning oylik rasxodi</h1><button class="s" id="mode" hidden>Kirish</button></div>
 <p id="msg" role="status">Yuklanmoqda…</p>
 <form id="auth" class="card" hidden>
+  <img src="icon-192.png" alt="" class="lk"><h2 class="lt">Oybekning oylik rasxodi</h2><p class="ls">Faqat egasi kira oladi</p>
   <input id="login" placeholder="Login" required autocomplete="username">
   <div class="pw"><input id="pass" type="password" placeholder="Parol" required autocomplete="current-password"><button type="button" id="eye" aria-label="Parolni ko‘rsatish">👁</button></div>
-  <button>Kirish</button>
+  <button>Kirish</button><p id="authErr" class="err"></p>
 </form>
+<div id="tabB" hidden>
 <input type="month" id="month">
 <div class="hero">Qolgan pul<b id="left">—</b><div class="bar"><i id="bar"></i></div><div id="sum"></div><div class="inf" id="lim"></div><div class="inf" id="cmp"></div></div>
 
-<div class="card own" id="adCard"><h3>👷 Xodim hisobi (ADIL GROUP)</h3>
-  <form id="adForm" style="display:grid;gap:8px"><input id="adLg" placeholder="ADIL GROUP login" autocomplete="off" required><input id="adPw" type="password" placeholder="ADIL GROUP parol" autocomplete="new-password" required><button>Ochish</button></form>
-  <div id="adBox" hidden style="display:grid;gap:8px"><select id="adEmp"></select><div id="adOut"></div><div class="g2"><button type="button" class="s" id="adRef">Yangilash</button><button type="button" class="s" id="adOff">Yopish</button></div></div>
-  <p id="adMsg" style="color:#e0445f;margin:0;min-height:1.2em"></p></div>
 <div class="own">
   <form id="salForm" class="card"><h3>💼 Oylik ish haqi</h3>
     <input id="salary" class="num" inputmode="numeric" autocomplete="off" placeholder="1 oylik ish haqim (so‘m)" required><button>Saqlash</button></form>
@@ -90,7 +122,29 @@ body:not(.owner) .own{display:none}
     <input id="damt" class="num" inputmode="numeric" autocomplete="off" placeholder="Qancha? (so‘m)" required>
     <select id="ddir"><option value="men">Men qarzdorman</option><option value="u">Menga qarzdor</option></select><button>Qo‘shish</button></form>
 </div>
+<details class="card own" id="adWrap"><summary>👷 ADIL GROUP hisobim (faqat o‘qish)</summary><div id="adCard" style="display:grid;gap:8px;margin-top:10px"><h3>👷 Mening hisobim (ADIL GROUP, faqat o‘qish)</h3>
+  <form id="adForm" style="display:grid;gap:8px"><input id="adNm" placeholder="Xodim: ism va familiya (masalan Isroilov Oybek)" autocomplete="off" required><input id="adPs" placeholder="Lavozimi (masalan kroychi)" autocomplete="off"><input id="adLg" placeholder="ADIL GROUP login" autocomplete="off" required><input id="adPw" type="password" placeholder="ADIL GROUP parol" autocomplete="new-password" required><button>Ochish</button></form>
+  <div id="adBox" hidden style="display:grid;gap:8px"><select id="adEmp" hidden></select><div id="adWho" style="font-weight:700"></div><div id="adOut"></div><div class="g2"><button type="button" class="s" id="adRef">Yangilash</button><button type="button" class="s" id="adOff">Yopish</button></div></div>
+  <p id="adMsg" style="color:#e0445f;margin:0;min-height:1.2em"></p></div>
+</details>
+</div>
+<div id="tabO">
+ <div class="hero2"><span>Hisoblangan oylik</span><b id="oEarn">0 so‘m</b><div class="hsub" id="oSub"></div></div>
+ <div class="card cal"><div class="row"><button class="s ar" id="oPrev" aria-label="Oldingi oy">‹</button><h3 id="oTitle"></h3><button class="s ar" id="oNext" aria-label="Keyingi oy">›</button></div>
+  <div class="wk"><i>Du</i><i>Se</i><i>Ch</i><i>Pa</i><i>Ju</i><i>Sh</i><i>Ya</i></div><div class="cg" id="oGrid"></div>
+  <div class="lg"><span><u class="d1"></u>Keldi</span><span><u class="d2"></u>Yarim / soat</span><span><u class="d3"></u>Kelmadi</span></div></div>
+ <div class="card"><h3 id="oDay">Kun</h3><div id="oSt" class="ost"></div>
+  <label class="lb">Bir kunlik stavka (so‘m)<input id="oRate" class="num" inputmode="numeric" autocomplete="off" placeholder="Masalan 150 000"></label>
+  <div class="mk"><button type="button" id="oY">✅ Keldim</button><button type="button" id="oN" class="no">❌ Kelmadim</button><button type="button" id="oH" class="hf">🟡 Yarim</button></div>
+  <div class="g2"><input id="oHr" inputmode="decimal" autocomplete="off" placeholder="Necha soat? 1,5 yoki 1:30"><button type="button" id="oHrOk">OK</button></div>
+  <button type="button" class="s" id="oClr">Belgini olib tashlash</button>
+  <div class="ot"><h4>⏱ Qo‘shimcha ish soati</h4><div class="g2"><input id="oOh" inputmode="decimal" autocomplete="off" placeholder="Necha soat? 1,5 yoki 1:30"><input id="oOr" class="num" inputmode="numeric" autocomplete="off" placeholder="Soatiga (so‘m)"></div><div class="g2"><button type="button" id="oOk">Soatni yozish</button><button type="button" class="s" id="oOx">Olib tashlash</button></div></div><p id="oMsg" class="err"></p></div>
+ <div class="card"><h3>📊 Oylik hisob</h3><div id="oCalc"></div></div>
+ <form id="avForm" class="card"><h3>💸 Avans oldim</h3><input id="avDate" type="date" required><input id="avAmt" class="num" inputmode="numeric" autocomplete="off" placeholder="Qancha? (so‘m)" required><input id="avNote" placeholder="Izoh (ixtiyoriy)" maxlength="60"><button>Avansni yozish</button><div id="avList"></div></form>
+ <form id="spForm" class="card"><h3>🧾 Avansdan qilgan xarajatlarim</h3><div id="spInfo" class="spi"></div><input id="spDate" type="date" required><input id="spWhat" placeholder="Nimaga ishlatdim?" maxlength="100" required><input id="spAmt" class="num" inputmode="numeric" autocomplete="off" placeholder="Qancha? (so‘m)" required><button>Xarajatni yozish</button><div id="spList"></div></form>
+</div>
 </main>
+<nav id="nav"><button id="nO" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Oylik</button><button id="nB"><svg viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/><path d="M3 7l2-3h12M16 14h2"/></svg>Byudjet</button></nav>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -190,27 +244,74 @@ try{
   firebase.initializeApp(CONFIG);
   auth=firebase.auth();ref=firebase.database().ref('rasxod');
   const subs={},listen=k=>{if(subs[k])return;subs[k]=ref.child(k);
-    subs[k].on('value',x=>{data[k]=x.val()||{};$('msg').textContent='';render()},()=>$('msg').textContent='Ma’lumot o‘qilmadi. Firebase qoidalarini tekshiring.')};
-  ['sal','inc','exp','goal'].forEach(listen);
+    subs[k].on('value',x=>{data[k]=x.val()||{};$('msg').textContent='';render();if(OK.includes(k))oRender()},()=>$('msg').textContent='Ma’lumot o‘qilmadi. Firebase qoidalarini tekshiring.')};
   auth.onAuthStateChanged(u=>{
     owner=!!u;document.body.classList.toggle('owner',owner);if(!owner&&typeof adilLock==='function')adilLock();
-    if(owner)listen('debt');else if(subs.debt){subs.debt.off();delete subs.debt;data.debt={}}
-    $('auth').hidden=true;
-    $('mode').textContent=owner?'Chiqish':'Kirish';render();
+    if(owner)['sal','inc','exp','goal','debt','att','avs','xrj','rate','ovt'].forEach(listen);else{Object.keys(subs).forEach(k=>{subs[k].off();delete subs[k]});['sal','inc','exp','goal','debt','att','avs','xrj','rate','ovt'].forEach(k=>data[k]={})}
+    $('auth').hidden=owner;$('mode').hidden=!owner;$('mode').textContent='Chiqish';if(!owner)$('msg').textContent='';render();
   });
 }catch(e){$('msg').textContent='Firebase sozlanmagan.'}
 const SECRET='oybek-7291';
 const secret=location.search.includes(SECRET);
 try{if(secret)localStorage.setItem('own','1')}catch(e){}
 const known=secret||(()=>{try{return localStorage.getItem('own')==='1'}catch(e){return false}})();
-if(known)$('mode').hidden=false;
-if(secret)setTimeout(()=>{if(!owner)$('auth').hidden=false},300);
 $('mode').onclick=()=>{if(owner){auth.signOut();try{localStorage.removeItem('own')}catch(e){}$('mode').hidden=true}else $('auth').hidden=!$('auth').hidden};
 $('auth').onsubmit=e=>{e.preventDefault();
   auth.signInWithEmailAndPassword($('login').value.trim()+'@rasxod.uz',$('pass').value)
-    .then(()=>{$('pass').value='';$('msg').textContent=''})
-    .catch(()=>$('msg').textContent='Login yoki parol noto‘g‘ri.');
+    .then(()=>{$('pass').value='';$('msg').textContent='';$('authErr').textContent=''})
+    .catch(()=>{$('authErr').textContent='Login yoki parol noto‘g‘ri.'});
 };
+
+
+// ===== OYLIK: shaxsiy davomat, stavka, avans, xarajat (faqat Firebase) =====
+const OK=['att','avs','xrj','rate','ovt'];
+const MN=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentyabr','oktyabr','noyabr','dekabr'];
+const tdy=()=>{const x=new Date();return x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate())};
+let OYr=+tdy().slice(0,4),OMo=+tdy().slice(5,7)-1,OSel=tdy();
+const dmy=d=>d.split('-').reverse().join('.');
+const stTxt=a=>a==null?'Belgilanmagan':a.v==='1'?'✅ Keldi':a.v==='0'?'❌ Kelmadi':'🟡 '+(a.h?String(a.h).replace('.',','):'4')+' soat';
+const kv=(a,b,c)=>{const d=document.createElement('div');d.className='kv'+(c&&c.indexOf('big')>-1?' big':'');const s=el('span',a),v=el('b',b);if(c&&c.indexOf('g')>-1)v.className='g';if(c&&c.indexOf('r')>-1)v.className='r';d.append(s,v);return d};
+function oRender(){
+  if(!$('oGrid'))return;
+  const A=data.att||{},V=data.avs||{},X=data.xrj||{},mk=OYr+'-'+p2(OMo+1);
+  $('oTitle').textContent=MN[OMo]+' '+OYr;
+  const g=$('oGrid');g.textContent='';const first=(new Date(OYr,OMo,1).getDay()+6)%7,n=new Date(OYr,OMo+1,0).getDate(),t=tdy();
+  for(let i=0;i<first;i++){const b=document.createElement('button');b.className='e';b.disabled=true;g.append(b)}
+  for(let d=1;d<=n;d++){const ds=mk+'-'+p2(d),a=A[ds],b=document.createElement('button');b.type='button';b.textContent=d;
+    b.className=(a?(a.v==='1'?'k':a.v==='0'?'n':'y'):'')+(ds===t?' t':'')+(ds===OSel?' s1':'')+((data.ovt||{})[ds]?' o':'');b.onclick=()=>{OSel=ds;oRender()};g.append(b)}
+  const sa=A[OSel],so=(data.ovt||{})[OSel];$('oDay').textContent='📅 '+dmy(OSel);$('oSt').textContent=stTxt(sa)+(sa&&sa.r&&sa.v!=='0'?' · stavka '+fmt(sa.r):'')+(so?' · +'+String(so.h).replace('.',',')+' soat qo‘shimcha':'');
+  {const oh=$('oOh'),or=$('oOr');if(document.activeElement!==oh)oh.value=so?String(so.h).replace('.',','):'';if(document.activeElement!==or){const r=(so&&so.r)||(data.rate&&data.rate.o)||'';or.value=r?String(r).replace(/\B(?=(\d{3})+(?!\d))/g,' '):''}}
+  const rEl=$('oRate');if(document.activeElement!==rEl){const r=(sa&&sa.r)||(data.rate&&data.rate.v)||'';rEl.value=r?String(r).replace(/\B(?=(\d{3})+(?!\d))/g,' '):''}
+  let days=0,hrs=0,earn=0;Object.keys(A).filter(k=>k.slice(0,7)===mk).forEach(k=>{const v=parseFloat(A[k].v)||0;days+=v;hrs+=A[k].h?+A[k].h:v*8;earn+=v*(+A[k].r||0)});
+  let otH=0,otE=0;Object.keys(data.ovt||{}).filter(k=>k.slice(0,7)===mk).forEach(k=>{const x=data.ovt[k];otH+=+x.h||0;otE+=(+x.h||0)*(+x.r||0)});const tot=earn+otE;
+  const av=Object.entries(V).filter(([i,x])=>String(x.date).slice(0,7)===mk).sort((a,b)=>b[1].date.localeCompare(a[1].date)),sp=Object.entries(X).filter(([i,x])=>String(x.date).slice(0,7)===mk).sort((a,b)=>b[1].date.localeCompare(a[1].date));
+  const avT=av.reduce((s,[i,x])=>s+(+x.amount||0),0),spT=sp.reduce((s,[i,x])=>s+(+x.amount||0),0);
+  $('oEarn').textContent=fmt(tot);$('oSub').textContent='';[(+days.toFixed(2))+' kun',(+hrs.toFixed(1))+' soat'].concat(otH?['+'+(+otH.toFixed(2))+' soat qo‘shimcha']:[]).forEach(x=>{const e=document.createElement('span');e.textContent=x;$('oSub').append(e)});
+  const c=$('oCalc');c.textContent='';c.append(kv('Ishlagan kun',String(+days.toFixed(2))),kv('Kunlik ish haqi',fmt(earn)),kv('Qo‘shimcha soat ('+(+otH.toFixed(2))+' soat)',fmt(otE)),kv('Jami hisoblangan',fmt(tot),'big'),kv('Olingan avans','− '+fmt(avT),'r'),kv('Avans ayirilgach qoladi',fmt(tot-avT),'big '+(tot-avT<0?'r':'g')));
+  $('spInfo').textContent='Avans: '+fmt(avT)+' · Ishlatildi: '+fmt(spT)+' · Avansdan qoldi: '+fmt(avT-spT);
+  const row=(list,k)=>{const L=$(k==='avs'?'avList':'spList');L.textContent='';list.forEach(([id,x])=>{const r=document.createElement('div');r.className='item';const s=document.createElement('span');s.append(el('b',fmt(+x.amount||0)));const sm=document.createElement('small');sm.textContent=dmy(x.date)+(x.note?' · '+x.note:'')+(x.what?' · '+x.what:'');s.append(sm);const b=document.createElement('button');b.type='button';b.className='x';b.textContent='✕';b.onclick=()=>{if(confirm('O‘chiraymi?'))save(ref.child(k+'/'+id).remove())};r.append(s,b);L.append(r)});if(!list.length)L.textContent='Bu oyda yozuv yo‘q.'};
+  row(av,'avs');row(sp,'xrj');
+}
+function oHours(s){s=String(s).trim().replace(',','.');let h;if(s.includes(':')){const p=s.split(':');h=(+p[0])+(+p[1]||0)/60}else h=+s;return h>0&&h<=24?+h.toFixed(2):NaN}
+function oMark(v,h){
+  const m=$('oMsg');if(!ref||!owner)return;const r=num($('oRate').value),o={v:v};
+  if(v!=='0'&&!(r>0)){m.textContent='Avval bir kunlik stavkani yozing.';$('oRate').focus();return}
+  m.textContent='';if(r>0){o.r=r;ref.child('rate/v').set(r)}if(h)o.h=h;save(ref.child('att/'+OSel).set(o));
+}
+$('oY').onclick=()=>oMark('1');$('oN').onclick=()=>oMark('0');$('oH').onclick=()=>oMark('0.5');
+$('oHrOk').onclick=()=>{const h=oHours($('oHr').value);if(isNaN(h)){$('oMsg').textContent='Soatni to‘g‘ri yozing: 1,5 yoki 1:30.';return}oMark(String(+(h/8).toFixed(4)),h);if(!$('oMsg').textContent)$('oHr').value=''};
+$('oOk').onclick=()=>{const m=$('oMsg'),h=oHours($('oOh').value),r=num($('oOr').value);if(!ref||!owner)return;if(isNaN(h)){m.textContent='Qo‘shimcha soatni to‘g‘ri yozing: 1,5 yoki 1:30.';return}if(!(r>0)){m.textContent='Soatiga qancha to‘lashini yozing.';$('oOr').focus();return}m.textContent='';ref.child('rate/o').set(r);save(ref.child('ovt/'+OSel).set({h:h,r:r}))};
+$('oOx').onclick=()=>{if((data.ovt||{})[OSel])save(ref.child('ovt/'+OSel).remove())};
+$('oClr').onclick=()=>{if((data.att||{})[OSel])save(ref.child('att/'+OSel).remove())};
+$('oPrev').onclick=()=>{OMo--;if(OMo<0){OMo=11;OYr--}OSel=OYr+'-'+p2(OMo+1)+'-01';oRender()};
+$('oNext').onclick=()=>{OMo++;if(OMo>11){OMo=0;OYr++}OSel=OYr+'-'+p2(OMo+1)+'-01';oRender()};
+$('avDate').value=$('spDate').value=tdy();
+$('avForm').onsubmit=e=>{e.preventDefault();const a=num($('avAmt').value);if(!a)return;save(ref.child('avs').push({date:$('avDate').value,amount:a,note:$('avNote').value.trim()}));clear('avAmt','avNote')};
+$('spForm').onsubmit=e=>{e.preventDefault();const a=num($('spAmt').value);if(!a)return;save(ref.child('xrj').push({date:$('spDate').value,what:$('spWhat').value.trim(),amount:a}));clear('spWhat','spAmt')};
+function oTab(o){$('tabO').hidden=!o;$('tabB').hidden=o;$('nO').classList.toggle('on',o);$('nB').classList.toggle('on',!o);scrollTo(0,0);try{localStorage.setItem('tab',o?'O':'B')}catch(e){}}
+$('nO').onclick=()=>oTab(true);$('nB').onclick=()=>oTab(false);
+(()=>{let t='O';try{t=localStorage.getItem('tab')||'O'}catch(e){}oTab(t!=='B')})();
+oRender();
 $('month').onchange=render;
 const need=(v,f)=>{if(!v){$('msg').textContent='Summani kiriting.';return false}return true};
 const clear=(...ids)=>ids.forEach(i=>$(i).value='');
@@ -229,7 +330,7 @@ $('debtForm').onsubmit=e=>{e.preventDefault();const a=num($('damt').value);if(!n
 try{window.Telegram&&Telegram.WebApp&&(Telegram.WebApp.ready(),Telegram.WebApp.expand())}catch(e){}
 </script>
 <script>
-// ADIL GROUP xodim hisobi: faqat o'qiydi, parol saqlanmaydi
+// ADIL GROUP xodim hisobi: faqat o'qiydi (faqat o'zining hisobi), parol saqlanmaydi
 const ADIL={url:"https://rccerxpqvwuchkfnkwhj.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJjY2VyeHBxdnd1Y2hrZm5rd2hqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NTE1MTYsImV4cCI6MjExMzMyNzUxNn0.d3nq-TBKu5pwbueXFkA5Clb3ZYUC3-0nj0wZSdvmzjE"};
 let AS=null,AD=null;
 function adilLock(){
@@ -247,7 +348,7 @@ function adilShow(){
   const out=$('adOut');out.textContent='';
   const id=$('adEmp').value;if(!id)return;
   try{localStorage.setItem('adEmp',id)}catch(e){}
-  const x=new Date(),td=x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate()),m=td.slice(0,7);
+  const x=new Date(),t0=x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate()),td=t0,m=td.slice(0,7);
   const pay=AD.emp_pay||{},q=(pay.rates||{})[id]||{},wd=pay.wd||26,wh=pay.wh||8,mode=pay.mode||'full';
   const rl=(q.rates||[{from:'0000-00',rate:q.rate}]).filter(z=>z.from<=m).sort((a,b)=>a.from.localeCompare(b.from));
   const r=+((rl.length?rl[rl.length-1].rate:q.rate)||0);
@@ -260,7 +361,7 @@ function adilShow(){
   const st=tv==null?'Belgilanmagan':tv==='1'?'✅ To‘liq ishladi':tv==='0'?'❌ Kelmadi':'🟡 Yarim kun ('+(+(parseFloat(tv)*wh).toFixed(1))+' soat)';
   const wage=tv==null?0:parseFloat(tv)*r,left=g-av;
   const add=(a,b,bad)=>{const d=document.createElement('div');d.className='item';const s=el('span',a),v=el('b',b);if(bad)v.style.color='#e0445f';d.append(s,v);out.append(d)};
-  add('📅 Bugun',st);
+  add('📅 Bugun (ADIL GROUP davomati)',st);
   add('💵 Bugungi ish haqi',fmt(wage));
   add('🗓 Shu oyda ishlagan kun',String(days));
   add('💼 Hisoblangan oylik',fmt(g));
@@ -277,13 +378,16 @@ $('adForm').onsubmit=async e=>{
     if(r.error){msg.textContent='ADIL GROUP login yoki parol noto‘g‘ri.';AS=null;return}
     await adilLoad();
     const sel=$('adEmp');sel.textContent='';
-    ((AD.emp_pub||{}).emp||[]).forEach(z=>{const o=document.createElement('option');o.value=z.id;o.textContent=z.name+(z.pos?' · '+z.pos:'');sel.append(o)});
-    let saved=null;try{saved=localStorage.getItem('adEmp')}catch(e){}
-    if(saved&&[...sel.options].some(o=>o.value===saved))sel.value=saved;
+    const nz=t=>String(t||'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(Boolean),qn=nz($('adNm').value),qp=nz($('adPs').value);
+    try{localStorage.setItem('adMe',JSON.stringify({n:$('adNm').value,p:$('adPs').value}))}catch(e){}
+    const hits=((AD.emp_pub||{}).emp||[]).filter(z=>!z.left&&qn.length&&qn.every(w=>nz(z.name).includes(w))&&qp.every(w=>nz(z.pos).includes(w)));
+    if(hits.length!==1){const t=hits.length?'Bir nechta xodim mos keldi. Ism-familiya va lavozimni to‘liqroq yozing.':'Bunday xodim topilmadi. Ism-familiya va lavozimni tekshiring.';adilLock();msg.textContent=t;return}
+    const me=hits[0];AD={emp_pub:{emp:[me]},emp_pay:AD.emp_pay,att:AD.att,adv:AD.adv};
+    const o=document.createElement('option');o.value=me.id;o.textContent=me.name;sel.append(o);sel.value=me.id;$('adWho').textContent='👷 '+me.name+(me.pos?' · '+me.pos:'');
     $('adForm').hidden=true;$('adBox').hidden=false;msg.textContent='';adilShow();
   }catch(err){msg.textContent='Ma’lumotni o‘qib bo‘lmadi. Internetni tekshiring yoki bu login o‘qishga ruxsatsiz.';adilLock()}
 };
-$('adEmp').onchange=adilShow;
+$('adEmp').onchange=adilShow;try{const m=JSON.parse(localStorage.getItem('adMe')||'null');if(m){$('adNm').value=m.n||'';$('adPs').value=m.p||''}}catch(e){}
 $('adOff').onclick=adilLock;
 $('adRef').onclick=async()=>{try{await adilLoad();adilShow();$('adMsg').textContent=''}catch(e){$('adMsg').textContent='Yangilanmadi.'}};
 </script>
