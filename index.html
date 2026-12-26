@@ -85,7 +85,12 @@ body:not(.owner) #auth button:not(#eye){background:#fff;color:#2a37a8}body:not(.
 <body>
 <div id="intro"><div class="coin"><img src="icon-192.png" alt="" style="width:96px;height:96px;border-radius:24px;box-shadow:0 12px 30px #0006"></div><h2>Oybekning oylik rasxodi</h2><p>Pulingiz hisobda</p><div class="ln"><i></i></div></div>
 <main>
-<div class="row"><h1>Oybekning oylik rasxodi</h1><button class="s" id="mode" hidden>Kirish</button></div>
+<div class="row"><h1>Oybekning oylik rasxodi</h1><span style="display:flex;gap:8px"><button class="s" id="pwBtn" hidden>🔑 Parol</button><button class="s" id="mode" hidden>Kirish</button></span></div>
+<form id="pwBox" class="card own" hidden><h3>🔑 Parolni o‘zgartirish</h3>
+  <div class="pw"><input id="pwOld" type="password" placeholder="Hozirgi parol" autocomplete="current-password" required><button type="button" class="eyeb" data-t="pwOld" aria-label="Ko‘rsatish">👁</button></div>
+  <div class="pw"><input id="pwNew" type="password" placeholder="Yangi parol (kamida 6 belgi)" autocomplete="new-password" required><button type="button" class="eyeb" data-t="pwNew" aria-label="Ko‘rsatish">👁</button></div>
+  <div class="pw"><input id="pwNew2" type="password" placeholder="Yangi parolni takrorlang" autocomplete="new-password" required><button type="button" class="eyeb" data-t="pwNew2" aria-label="Ko‘rsatish">👁</button></div>
+  <button>Parolni saqlash</button><button type="button" class="s" id="pwNo">Bekor qilish</button><p id="pwMsg" class="err"></p></form>
 <p id="msg" role="status">Yuklanmoqda…</p>
 <form id="auth" class="card" hidden>
   <img src="icon-192.png" alt="" class="lk"><h2 class="lt">Oybekning oylik rasxodi</h2><p class="ls">Faqat egasi kira oladi</p>
@@ -248,7 +253,7 @@ try{
   auth.onAuthStateChanged(u=>{
     owner=!!u;document.body.classList.toggle('owner',owner);if(!owner&&typeof adilLock==='function')adilLock();
     if(owner)['sal','inc','exp','goal','debt','att','avs','xrj','rate','ovt'].forEach(listen);else{Object.keys(subs).forEach(k=>{subs[k].off();delete subs[k]});['sal','inc','exp','goal','debt','att','avs','xrj','rate','ovt'].forEach(k=>data[k]={})}
-    $('auth').hidden=owner;$('mode').hidden=!owner;$('mode').textContent='Chiqish';if(!owner)$('msg').textContent='';render();
+    $('auth').hidden=owner;$('mode').hidden=!owner;$('pwBtn').hidden=!owner;if(!owner)$('pwBox').hidden=true;$('mode').textContent='Chiqish';if(!owner)$('msg').textContent='';render();
   });
 }catch(e){$('msg').textContent='Firebase sozlanmagan.'}
 const SECRET='oybek-7291';
@@ -265,11 +270,12 @@ $('auth').onsubmit=e=>{e.preventDefault();
 
 // ===== OYLIK: shaxsiy davomat, stavka, avans, xarajat (faqat Firebase) =====
 const OK=['att','avs','xrj','rate','ovt'];
+const WH=9;// ish kuni: 8:00 dan 18:00 gacha = 9 soat
 const MN=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentyabr','oktyabr','noyabr','dekabr'];
 const tdy=()=>{const x=new Date();return x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate())};
 let OYr=+tdy().slice(0,4),OMo=+tdy().slice(5,7)-1,OSel=tdy();
 const dmy=d=>d.split('-').reverse().join('.');
-const stTxt=a=>a==null?'Belgilanmagan':a.v==='1'?'✅ Keldi':a.v==='0'?'❌ Kelmadi':'🟡 '+(a.h?String(a.h).replace('.',','):'4')+' soat';
+const stTxt=a=>a==null?'Belgilanmagan':a.v==='1'?'✅ Keldi ('+WH+' soat)':a.v==='0'?'❌ Kelmadi':'🟡 '+(a.h?String(a.h).replace('.',','):String(WH/2).replace('.',','))+' soat';
 const kv=(a,b,c)=>{const d=document.createElement('div');d.className='kv'+(c&&c.indexOf('big')>-1?' big':'');const s=el('span',a),v=el('b',b);if(c&&c.indexOf('g')>-1)v.className='g';if(c&&c.indexOf('r')>-1)v.className='r';d.append(s,v);return d};
 function oRender(){
   if(!$('oGrid'))return;
@@ -282,7 +288,7 @@ function oRender(){
   const sa=A[OSel],so=(data.ovt||{})[OSel];$('oDay').textContent='📅 '+dmy(OSel);$('oSt').textContent=stTxt(sa)+(sa&&sa.r&&sa.v!=='0'?' · stavka '+fmt(sa.r):'')+(so?' · +'+String(so.h).replace('.',',')+' soat qo‘shimcha':'');
   {const oh=$('oOh'),or=$('oOr');if(document.activeElement!==oh)oh.value=so?String(so.h).replace('.',','):'';if(document.activeElement!==or){const r=(so&&so.r)||(data.rate&&data.rate.o)||'';or.value=r?String(r).replace(/\B(?=(\d{3})+(?!\d))/g,' '):''}}
   const rEl=$('oRate');if(document.activeElement!==rEl){const r=(sa&&sa.r)||(data.rate&&data.rate.v)||'';rEl.value=r?String(r).replace(/\B(?=(\d{3})+(?!\d))/g,' '):''}
-  let days=0,hrs=0,earn=0;Object.keys(A).filter(k=>k.slice(0,7)===mk).forEach(k=>{const v=parseFloat(A[k].v)||0;days+=v;hrs+=A[k].h?+A[k].h:v*8;earn+=v*(+A[k].r||0)});
+  let days=0,hrs=0,earn=0;Object.keys(A).filter(k=>k.slice(0,7)===mk).forEach(k=>{const v=A[k].h?(+A[k].h)/WH:(parseFloat(A[k].v)||0);days+=v;hrs+=A[k].h?+A[k].h:v*WH;earn+=v*(+A[k].r||0)});
   let otH=0,otE=0;Object.keys(data.ovt||{}).filter(k=>k.slice(0,7)===mk).forEach(k=>{const x=data.ovt[k];otH+=+x.h||0;otE+=(+x.h||0)*(+x.r||0)});const tot=earn+otE;
   const av=Object.entries(V).filter(([i,x])=>String(x.date).slice(0,7)===mk).sort((a,b)=>b[1].date.localeCompare(a[1].date)),sp=Object.entries(X).filter(([i,x])=>String(x.date).slice(0,7)===mk).sort((a,b)=>b[1].date.localeCompare(a[1].date));
   const avT=av.reduce((s,[i,x])=>s+(+x.amount||0),0),spT=sp.reduce((s,[i,x])=>s+(+x.amount||0),0);
@@ -299,7 +305,7 @@ function oMark(v,h){
   m.textContent='';if(r>0){o.r=r;ref.child('rate/v').set(r)}if(h)o.h=h;save(ref.child('att/'+OSel).set(o));
 }
 $('oY').onclick=()=>oMark('1');$('oN').onclick=()=>oMark('0');$('oH').onclick=()=>oMark('0.5');
-$('oHrOk').onclick=()=>{const h=oHours($('oHr').value);if(isNaN(h)){$('oMsg').textContent='Soatni to‘g‘ri yozing: 1,5 yoki 1:30.';return}oMark(String(+(h/8).toFixed(4)),h);if(!$('oMsg').textContent)$('oHr').value=''};
+$('oHrOk').onclick=()=>{const h=oHours($('oHr').value);if(isNaN(h)){$('oMsg').textContent='Soatni to‘g‘ri yozing: 1,5 yoki 1:30.';return}oMark(String(+(h/WH).toFixed(4)),h);if(!$('oMsg').textContent)$('oHr').value=''};
 $('oOk').onclick=()=>{const m=$('oMsg'),h=oHours($('oOh').value),r=num($('oOr').value);if(!ref||!owner)return;if(isNaN(h)){m.textContent='Qo‘shimcha soatni to‘g‘ri yozing: 1,5 yoki 1:30.';return}if(!(r>0)){m.textContent='Soatiga qancha to‘lashini yozing.';$('oOr').focus();return}m.textContent='';ref.child('rate/o').set(r);save(ref.child('ovt/'+OSel).set({h:h,r:r}))};
 $('oOx').onclick=()=>{if((data.ovt||{})[OSel])save(ref.child('ovt/'+OSel).remove())};
 $('oClr').onclick=()=>{if((data.att||{})[OSel])save(ref.child('att/'+OSel).remove())};
@@ -312,6 +318,21 @@ function oTab(o){$('tabO').hidden=!o;$('tabB').hidden=o;$('nO').classList.toggle
 $('nO').onclick=()=>oTab(true);$('nB').onclick=()=>oTab(false);
 (()=>{let t='O';try{t=localStorage.getItem('tab')||'O'}catch(e){}oTab(t!=='B')})();
 oRender();
+
+// Parolni o'zgartirish (Firebase): joriy parolni tasdiqlab, yangisini qo'yadi
+document.querySelectorAll('.eyeb').forEach(b=>b.onclick=()=>{const i=$(b.dataset.t);i.type=i.type==='password'?'text':'password'});
+$('pwBtn').onclick=()=>{$('pwBox').hidden=!$('pwBox').hidden;$('pwMsg').textContent='';$('pwMsg').style.color=''};
+$('pwNo').onclick=()=>{$('pwBox').hidden=true;['pwOld','pwNew','pwNew2'].forEach(i=>$(i).value='')};
+$('pwBox').onsubmit=async e=>{e.preventDefault();const m=$('pwMsg');m.style.color='';const o=$('pwOld').value,n=$('pwNew').value;
+  if(n.length<6){m.textContent='Yangi parol kamida 6 belgi bo‘lsin.';return}
+  if(n!==$('pwNew2').value){m.textContent='Yangi parollar bir xil emas.';return}
+  if(n===o){m.textContent='Yangi parol eskisidan farq qilsin.';return}
+  const u=auth&&auth.currentUser;if(!u){m.textContent='Avval kiring.';return}
+  m.textContent='Saqlanmoqda…';
+  try{await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,o));await u.updatePassword(n);
+    ['pwOld','pwNew','pwNew2'].forEach(i=>$(i).value='');m.style.color='#16a34a';m.textContent='✅ Parol almashtirildi. Keyingi kirishda yangi parolni yozing.';setTimeout(()=>{$('pwBox').hidden=true},2500)}
+  catch(er){const c=String(er&&er.code||'');m.textContent=/wrong-password|invalid-credential|invalid-login/.test(c)?'Hozirgi parol noto‘g‘ri.':/weak-password/.test(c)?'Parol juda oddiy. Kuchliroq yozing.':/too-many/.test(c)?'Juda ko‘p urinish. Biroz kutib qayta urinib ko‘ring.':'Almashmadi. Internetni tekshiring.'}
+};
 $('month').onchange=render;
 const need=(v,f)=>{if(!v){$('msg').textContent='Summani kiriting.';return false}return true};
 const clear=(...ids)=>ids.forEach(i=>$(i).value='');
