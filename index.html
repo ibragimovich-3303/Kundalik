@@ -153,8 +153,7 @@ body:not(.owner) #auth button:not(#eye){background:#fff;color:#2a37a8}body:not(.
 </div>
 </main>
 <nav id="nav"><button id="nO" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Oylik</button><button id="nB"><svg viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/><path d="M3 7l2-3h12M16 14h2"/></svg>Byudjet</button></nav>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -170,7 +169,7 @@ const CONFIG = {
 // ====================
 const $=id=>document.getElementById(id);
 const hideIntro=()=>$('intro').classList.add('off');
-$('intro').onclick=hideIntro;setTimeout(hideIntro,2800);
+$('intro').onclick=hideIntro;setTimeout(hideIntro,1500);
 const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' so‘m';
 const p2=n=>String(n).padStart(2,'0');
 const d=new Date(),today=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
@@ -250,7 +249,7 @@ function render(){
 const save=p=>p.then(()=>$('msg').textContent='').catch(()=>$('msg').textContent='Saqlanmadi. Internet va Firebase qoidalarini tekshiring.');
 try{
   firebase.initializeApp(CONFIG);
-  auth=firebase.auth();ref=firebase.database().ref('rasxod');
+  auth=firebase.auth();ref=firebase.database().ref('rasxod');try{auth.setPersistence(firebase.auth.Auth.Persistence.NONE)}catch(e){}
   const subs={},listen=k=>{if(subs[k])return;subs[k]=ref.child(k);
     subs[k].on('value',x=>{data[k]=x.val()||{};$('msg').textContent='';render();if(OK.includes(k))oRender()},()=>$('msg').textContent='Ma’lumot o‘qilmadi. Firebase qoidalarini tekshiring.')};
   auth.onAuthStateChanged(u=>{
@@ -263,10 +262,11 @@ const SECRET='oybek-7291';
 const secret=location.search.includes(SECRET);
 try{if(secret)localStorage.setItem('own','1')}catch(e){}
 const known=secret||(()=>{try{return localStorage.getItem('own')==='1'}catch(e){return false}})();
+try{const sv=localStorage.getItem('lgName');if(sv)$('login').value=sv}catch(e){}
 $('mode').onclick=()=>{if(owner){auth.signOut();try{localStorage.removeItem('own')}catch(e){}$('mode').hidden=true}else $('auth').hidden=!$('auth').hidden};
 $('auth').onsubmit=e=>{e.preventDefault();
   auth.signInWithEmailAndPassword($('login').value.trim()+'@rasxod.uz',$('pass').value)
-    .then(()=>{$('pass').value='';$('msg').textContent='';$('authErr').textContent=''})
+    .then(()=>{try{localStorage.setItem('lgName',$('login').value.trim())}catch(e){}$('pass').value='';$('msg').textContent='';$('authErr').textContent=''})
     .catch(()=>{$('authErr').textContent='Login yoki parol noto‘g‘ri.'});
 };
 
@@ -371,7 +371,6 @@ $('gaddForm').onsubmit=e=>{e.preventDefault();const a=num($('gadd').value);if(!n
   save(ref.child('goal/saved').transaction(v=>(v||0)+a));clear('gadd')};
 $('debtForm').onsubmit=e=>{e.preventDefault();const a=num($('damt').value);if(!need(a))return;
   save(ref.child('debt').push({who:$('dwho').value.trim(),amount:a,dir:$('ddir').value}));clear('dwho','damt')};
-try{window.Telegram&&Telegram.WebApp&&(Telegram.WebApp.ready(),Telegram.WebApp.expand())}catch(e){}
 </script>
 <script>
 // ADIL GROUP xodim hisobi: faqat o'qiydi (faqat o'zining hisobi), parol saqlanmaydi
@@ -416,6 +415,7 @@ function adilShow(){
 $('adForm').onsubmit=async e=>{
   e.preventDefault();const msg=$('adMsg');msg.textContent='Tekshirilmoqda…';
   try{
+    if(!window.supabase)await new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';x.onload=ok;x.onerror=()=>no(new Error('net'));document.head.append(x)});
     AS=supabase.createClient(ADIL.url,ADIL.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
     const r=await AS.auth.signInWithPassword({email:$('adLg').value.trim().toLowerCase()+'@adilgroup.invalid',password:$('adPw').value});
     $('adPw').value='';
