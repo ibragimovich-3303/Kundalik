@@ -93,7 +93,7 @@ html[data-p=oq]{--g:linear-gradient(135deg,#123f8a,#1b5fc2 60%,#3b83e6);--acc2:#
 button{color:var(--on)}.mk .no,.mk .hf{color:#fff}
 .hero2,#intro,body:not(.owner) #auth:not([hidden]){background:var(--g)!important}.hero2{box-shadow:0 14px 30px #0005}
 .chr .b1{background:var(--acc)}.chr .b2{background:var(--b2)}#tabO .lg u[style*="3b4cca"]{background:var(--acc)!important}#tabO .lg u[style*="f59e0b"]{background:var(--b2)!important}
-#auth #bioGo{padding:16px;font-size:17px}#bioAsk{margin-top:6px}#yuz{position:fixed;inset:0;z-index:98;background:var(--g);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}#yuz .yr{position:relative;width:min(72vw,300px);aspect-ratio:1;margin-bottom:10px}#yuz video{position:absolute;inset:5%;width:90%;height:90%;object-fit:cover;border-radius:50%;transform:scaleX(-1);background:#0006}#yuz svg{position:absolute;inset:0}#yuz circle{fill:none;stroke:#ffffff38;stroke-width:3}#yuz .yp{stroke:#fff;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .3s}#yuz b{font-size:21px;font-weight:800;min-height:30px}#yuz p{margin:0;min-height:44px;opacity:.9;max-width:300px}#yuz button{width:auto;min-width:180px;background:#ffffff26;color:#fff}.pw button,body:not(.owner) #auth .pw button{color:var(--ink)}body:not(.owner) #tabK{display:none}
+#setBtn{padding:0;width:48px;min-height:48px;display:grid;place-items:center}#setBtn[hidden],.klr[hidden],#pwBox[hidden]{display:none}#setBtn svg{width:25px;height:25px}#setBtn[aria-expanded=true]{background:var(--acc);color:var(--on)}#setBox{margin-top:6px}.klr{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.klr>div{flex:1;min-width:0}.klr b,.klr small{display:block}.klr button{width:auto;flex:none;padding:10px 16px}.klr button:disabled{opacity:.45}#pwBox{display:grid;gap:10px}#bioMsg:empty,#pwMsg:empty{display:none}#setBox .s{color:var(--acc)}#yuz{position:fixed;inset:0;z-index:98;background:var(--g);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}#yuz .yr{position:relative;width:min(72vw,300px);aspect-ratio:1;margin-bottom:10px}#yuz video{position:absolute;inset:5%;width:90%;height:90%;object-fit:cover;border-radius:50%;transform:scaleX(-1);background:#0006}#yuz svg{position:absolute;inset:0}#yuz circle{fill:none;stroke:#ffffff38;stroke-width:3}#yuz .yp{stroke:#fff;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .3s}#yuz b{font-size:21px;font-weight:800;min-height:30px}#yuz p{margin:0;min-height:44px;opacity:.9;max-width:300px}#yuz button{width:auto;min-width:180px;background:#ffffff26;color:#fff}.pw button,body:not(.owner) #auth .pw button{color:var(--ink)}body:not(.owner) #tabK{display:none}
 #tabK{display:block;margin-top:6px}#adWrap{margin:26px 0 0}
 </style>
 <script>
@@ -105,17 +105,20 @@ function RANG(p){if(!RANGLAR.some(x=>x[0]===p))p='kok';document.documentElement.
 <body>
 <div id="intro"><div class="coin"><img src="icon-192.png" alt="" style="width:96px;height:96px;border-radius:24px;box-shadow:0 12px 30px #0006"></div><h2>Oybekning oylik rasxodi</h2><p>Pulingiz hisobda</p><div class="ln"><i></i></div></div>
 <main>
-<div class="row"><h1>Oybekning oylik rasxodi</h1><span style="display:flex;gap:8px"><button class="s" id="pwBtn" hidden>🔑 Parol</button><button class="s" id="mode" hidden>Kirish</button></span></div>
-<div id="bioAsk" class="card own" hidden><h3>🔒 Keyingi safar parolsiz kirasizmi?</h3><p class="mut" style="margin:0">Birini tanlang. Parol zaxirada qoladi.</p><button type="button" id="bioFace">🙂 Yuz bilan</button><button type="button" id="bioYes">🔢 Telefon PIN-kodi yoki barmoq bilan</button><button type="button" class="s" id="bioNo">Keyinroq</button><p id="bioMsg" class="err"></p></div>
-<form id="pwBox" class="card own" hidden><h3>🔑 Parolni o‘zgartirish</h3>
+<div class="row"><h1>Oybekning oylik rasxodi</h1><span style="display:flex;gap:8px"><button type="button" class="s" id="setBtn" aria-label="Sozlamalar" aria-expanded="false" aria-controls="setBox" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round" fill-rule="evenodd" d="M10.08 5.06L10.33 2.24L13.67 2.24L13.92 5.06L15.55 5.74L17.72 3.92L20.08 6.28L18.26 8.45L18.94 10.08L21.76 10.33L21.76 13.67L18.94 13.92L18.26 15.55L20.08 17.72L17.72 20.08L15.55 18.26L13.92 18.94L13.67 21.76L10.33 21.76L10.08 18.94L8.45 18.26L6.28 20.08L3.92 17.72L5.74 15.55L5.06 13.92L2.24 13.67L2.24 10.33L5.06 10.08L5.74 8.45L3.92 6.28L6.28 3.92L8.45 5.74ZM12 8.600a3.400 3.400 0 1 0 0 6.800 3.400 3.400 0 1 0 0-6.800Z"/></svg></button><button class="s" id="mode" hidden>Kirish</button></span></div>
+<section id="setBox" class="card own" hidden><div class="row"><h3>Sozlamalar</h3><button type="button" class="s" id="setNo">Yopish</button></div>
+<div class="klr" id="stY"><div><b>🙂 Yuz bilan kirish</b><small class="mut" id="stYt"></small></div><button type="button" id="btY" data-m="y"></button></div>
+<div class="klr" id="stB"><div><b>👆 Barmoq izi yoki PIN</b><small class="mut" id="stBt"></small></div><button type="button" id="btB" data-m="b"></button></div>
+<p id="bioMsg" class="err" role="status"></p>
+<button type="button" class="s" id="pwBtn" aria-expanded="false" aria-controls="pwBox">🔑 Parolni o‘zgartirish</button>
+<form id="pwBox" hidden>
   <div class="pw"><input id="pwOld" type="password" placeholder="Hozirgi parol" autocomplete="current-password" required><button type="button" class="eyeb" data-t="pwOld" aria-label="Ko‘rsatish">👁</button></div>
   <div class="pw"><input id="pwNew" type="password" placeholder="Yangi parol (kamida 6 belgi)" autocomplete="new-password" required><button type="button" class="eyeb" data-t="pwNew" aria-label="Ko‘rsatish">👁</button></div>
   <div class="pw"><input id="pwNew2" type="password" placeholder="Yangi parolni takrorlang" autocomplete="new-password" required><button type="button" class="eyeb" data-t="pwNew2" aria-label="Ko‘rsatish">👁</button></div>
-  <button>Parolni saqlash</button><button type="button" class="s" id="pwNo">Bekor qilish</button><p id="pwMsg" class="err"></p><button type="button" class="s" id="bioSetF" hidden>🙂 Yuz bilan kirishni yoqish</button><button type="button" class="s" id="bioSetB" hidden>🔢 PIN yoki barmoq bilan kirishni yoqish</button><button type="button" class="s" id="bioSet" hidden></button></form>
+  <button>Parolni saqlash</button><button type="button" class="s" id="pwNo">Bekor qilish</button><p id="pwMsg" class="err" role="status"></p></form></section>
 <p id="msg" role="status">Yuklanmoqda…</p>
 <form id="auth" class="card" hidden>
-  <img src="icon-192.png" alt="" class="lk"><h2 class="lt">Oybekning oylik rasxodi</h2><p class="ls">Faqat egasi kira oladi</p>
-  <button type="button" id="bioGo" hidden></button>
+  <img src="icon-192.png" alt="" class="lk"><h2 class="lt">Oybekning oylik rasxodi</h2><p class="ls" id="lsT">Faqat egasi kira oladi</p>
   <input id="login" placeholder="Login" required autocomplete="username">
   <div class="pw"><input id="pass" type="password" placeholder="Parol" required autocomplete="current-password"><button type="button" id="eye" aria-label="Parolni ko‘rsatish">👁</button></div>
   <button>Kirish</button><p id="authErr" class="err"></p>
@@ -202,7 +205,8 @@ const YUZ={saved:null,F:null,st:null,off:false,T:.42,
     this.F=F},
   // bitta kadr: n = yuzlar soni, y = bosh burilishi (0 to‘g‘ri, minus o‘ngga, plyus chapga), d = yuz o‘lchovi
   async look(desc){const v=this.el().querySelector('video');let q=this.F.detectAllFaces(v,this.O).withFaceLandmarks();if(desc)q=q.withFaceDescriptors();const r=await q;if(r.length!==1)return {n:r.length};
-    const p=r[0].landmarks.positions,a=p[36].x,b=p[45].x;return {n:1,w:r[0].detection.relativeBox.width,y:(p[30].x-a)/(b-a)-.5,d:r[0].descriptor}},
+    // burilish ko‘z chizig‘i bo‘ylab o‘lchanadi: rasmni yoki boshni shunchaki qiyshaytirish burilish hisoblanmaydi
+    const p=r[0].landmarks.positions,a=p[36],ux=p[45].x-a.x,uy=p[45].y-a.y;return {n:1,w:r[0].detection.relativeBox.width,y:((p[30].x-a.x)*ux+(p[30].y-a.y)*uy)/(ux*ux+uy*uy)-.5,d:r[0].descriptor}},
   dist(d){return Math.min(...this.saved.map(s=>this.F.euclideanDistance(s,d)))},
   hint(f){return f.n>1?'Kadrda faqat siz bo‘ling':f.n<1?'Yuzingiz ko‘rinmayapti. Yorug‘roq joyda, kameraga qarang':f.w<.2?'Telefonni yuzingizga yaqinroq tuting':''},
   async open(fn){const e=this.el();if(!this.can())throw new Error('Bu telefonda kamera ochilmadi.');this.off=false;e.hidden=false;this.say('Kamera ochilmoqda…','',0);
@@ -218,15 +222,16 @@ const YUZ={saved:null,F:null,st:null,off:false,T:.42,
     while(S.length<5){this.chk(t0,60000);const f=await this.look(true),h=this.hint(f);if(!h&&Math.abs(f.y)<.13){if(S.length&&this.F.euclideanDistance(S[0],f.d)>.4){S.length=0;y0=0}S.push(f.d);y0+=(f.y-y0)/S.length;this.say(null,'Qimirlamay turing',S.length*12)}else this.say(null,h||'Boshingizni to‘g‘ri tuting');await this.wait(180)}
     for(const [t,k,p] of [['Boshingizni sekin o‘ngga buring →',-1,80],['Endi sekin chapga buring ←',1,100]]){this.say(t,'');for(;;){this.chk(t0,60000);const f=await this.look(true),h=this.hint(f);if(!h&&(f.y-y0)*k>.1&&this.F.euclideanDistance(S[0],f.d)<.55){S.push(f.d);this.say(null,'',p);break}this.say(null,h);await this.wait(60)}}
     return S.map(d=>Array.from(d,x=>+x.toFixed(4)))})},
-  verify(){return this.open(async()=>{const t0=performance.now(),k=crypto.getRandomValues(new Uint8Array(1))[0]&1?-1:1;let ok=0,bad=0,y0=0,seen=0,turned=false,lost=0;
+  verify(){return this.open(async()=>{const t0=performance.now(),ask=()=>this.say(k<0?'Boshingizni sekin o‘ngga buring →':'Boshingizni sekin chapga buring ←','Rasm emasligingizni tekshiryapman');let k=crypto.getRandomValues(new Uint8Array(1))[0]&1?-1:1,ok=0,bad=0,y0=0,seen=0,turned=false,lost=0,t2=0;
     this.say('Kameraga to‘g‘ri qarang','');
     for(;;){this.chk(t0,40000);const phase=ok<2?1:turned?3:2,f=await this.look(phase!==2),h=this.hint(f),now=performance.now();
       if(h){this.say(null,h);if(f.n>1||(phase>1&&now-seen>900)){ok=0;turned=false;y0=0;if(phase>1&&++lost>2)throw new Error('Yuz kadrdan chiqib ketdi. Qayta urinib ko‘ring.');this.say('Kameraga to‘g‘ri qarang',null,0)}await this.wait(80);continue}
       seen=now;
       if(phase===1){if(Math.abs(f.y)>.14){this.say(null,'Boshingizni to‘g‘ri tuting');continue}
-        if(this.dist(f.d)<=this.T){y0+=f.y/2;ok++;this.say(null,'Tanidim…',ok*30);if(ok===2)this.say(k<0?'Boshingizni sekin o‘ngga buring →':'Boshingizni sekin chapga buring ←','Rasm emasligingizni tekshiryapman')}
+        if(this.dist(f.d)<=this.T){y0+=f.y/2;ok++;this.say(null,'Tanidim…',ok*30);if(ok===2){t2=0;ask()}}
         else{ok=0;y0=0;this.say(null,'Tekshirilmoqda…',0);if(++bad>9)throw new Error('Yuz mos kelmadi. Qayta urinib ko‘ring yoki parol bilan kiring.')}}
-      else if(phase===2){this.say(null,'Rasm emasligingizni tekshiryapman');if((f.y-y0)*k>.15){turned=true;this.say('Yana kameraga qarang','',80)}}
+      else if(phase===2){t2=t2||now;if(now-t2>8000){k=-k;t2=now;ask()}else if(now-t2>4000)this.say(null,'Boshingizni yana ko‘proq buring');
+        if((f.y-y0)*k>.12){const g=await this.look(true);if(g.n===1&&this.dist(g.d)<.55){turned=true;this.say('Yana kameraga qarang','',80)}}}
       else if(Math.abs(f.y-y0)<.1){if(this.dist(f.d)<=this.T){this.say('Xush kelibsiz','',100);await this.wait(250);return true}if(++bad>9)throw new Error('Yuz mos kelmadi. Qayta urinib ko‘ring yoki parol bilan kiring.')}
       await this.wait(30)}})}
 };
@@ -238,8 +243,12 @@ const QULF={id:null,locked:false,busy:false,ok:false,t:0,on(){return !!(this.id|
   async enableFace(){const v=await YUZ.enroll();await this.keep();localStorage.setItem('qulfY',JSON.stringify(v));YUZ.saved=v},
   async enable(){const c=await navigator.credentials.create({publicKey:{challenge:this.rnd(32),rp:{name:'Kundalik'},user:{id:this.rnd(16),name:'Kundalik',displayName:'Kundalik'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}});
     if(!c)throw new Error('');await this.keep();this.id=this.b64(c.rawId);localStorage.setItem('qulf',this.id)},
-  async disable(){await auth.setPersistence(firebase.auth.Auth.Persistence.NONE);this.id=null;YUZ.saved=null;localStorage.removeItem('qulf');localStorage.removeItem('qulfY')},
-  async ask(){if(YUZ.saved)return YUZ.verify();const c=await navigator.credentials.get({publicKey:{challenge:this.rnd(32),allowCredentials:[{type:'public-key',id:this.raw(this.id),transports:['internal']}],userVerification:'required',timeout:60000}});if(!c||!this.verified(c.response))throw new Error('')}};
+  // m: 'y' yuz, 'b' barmoq/PIN. Oxirgisi o‘chirilsa, kirish ma’lumoti ham telefondan o‘chadi
+  has(m){return m==='y'?!!YUZ.saved:!!this.id},
+  async disable(m){if(!this.has(m==='y'?'b':'y'))await auth.setPersistence(firebase.auth.Auth.Persistence.NONE);if(m==='y'){YUZ.saved=null;localStorage.removeItem('qulfY')}else{this.id=null;localStorage.removeItem('qulf')}},
+  async ask(m){if(m==='y')return YUZ.verify();const c=await navigator.credentials.get({publicKey:{challenge:this.rnd(32),allowCredentials:[{type:'public-key',id:this.raw(this.id),transports:['internal']}],userVerification:'required',timeout:60000}});if(!c||!this.verified(c.response))throw new Error('')},
+  // o‘zi so‘raganda: oxirgi ishlatilgani, bo‘lmasa yoqilgani
+  def(){let m='y';try{m=localStorage.getItem('qulfOx')||m}catch(e){}return this.has(m)?m:this.has('y')?'y':'b'}};
 try{QULF.id=localStorage.getItem('qulf')||null;const y=JSON.parse(localStorage.getItem('qulfY')||'null');if(Array.isArray(y)&&y.length)YUZ.saved=y;QULF.locked=QULF.on()}catch(e){}
 // ===== FIREBASE =====
 const CONFIG = {
@@ -338,9 +347,11 @@ try{
     subs[k].on('value',x=>{data[k]=x.val()||{};$('msg').textContent='';render();if(OK.includes(k)){oRender();if(window.KOM)KOM.draw()}},()=>$('msg').textContent='Ma’lumot o‘qilmadi. Firebase qoidalarini tekshiring.')};
   firebase.database().ref('.info/connected').on('value',()=>{});// baza bilan aloqani oldindan ochamiz
   window.onUser=u=>{
+    if(u&&QULF.soft&&u.uid===QULF.uid){QULF.soft=false;owner=true;shell();if(window.KOM)KOM.hold(false);scrollTo(0,softY);return}
+    if(QULF.soft){QULF.soft=false;if(window.KOM)KOM.hold(null);if(u)onUser(null)}if(u)QULF.uid=u.uid;
     owner=!!u;document.body.classList.toggle('owner',owner);if(!owner&&typeof adilLock==='function')adilLock();
     if(owner)['sal','inc','exp','goal','debt','att','avs','xrj','rate','ovt'].forEach(listen);else{Object.keys(subs).forEach(k=>{subs[k].off();delete subs[k]});['sal','inc','exp','goal','debt','att','avs','xrj','rate','ovt'].forEach(k=>data[k]={})}
-    $('auth').hidden=owner;$('mode').hidden=!owner;$('pwBtn').hidden=!owner;if(!owner)$('pwBox').hidden=true;$('mode').textContent='Chiqish';if(!owner)$('msg').textContent='';render();
+    $('auth').hidden=owner;$('mode').hidden=!owner;$('setBtn').hidden=!owner;if(!owner)setShow(false);$('mode').textContent='Chiqish';if(!owner)$('msg').textContent='';render();
     if(!owner)oRender();if(window.KOM)KOM.user(owner);bioUi();setTimeout(hideIntro,Math.max(0,450-performance.now()));
   };
   auth.onAuthStateChanged(u=>{onUser(u&&QULF.locked?null:u);if(u&&QULF.locked)setTimeout(()=>{if(document.visibilityState==='visible')bioOpen(true)},450)});
@@ -354,30 +365,47 @@ $('mode').onclick=()=>{if(owner){if(QULF.on()){bioLock();return}auth.signOut();t
 $('auth').onsubmit=e=>{e.preventDefault();
   auth.signInWithEmailAndPassword($('login').value.trim()+'@rasxod.uz',$('pass').value)
     .then(()=>{QULF.locked=false;onUser(auth.currentUser);try{localStorage.setItem('lgName',$('login').value.trim())}catch(e){}$('pass').value='';$('msg').textContent='';$('authErr').textContent=''})
-    .catch(()=>{$('authErr').textContent='Login yoki parol noto‘g‘ri.'});
+    .catch(e=>{$('authErr').textContent=/network/.test(String(e&&e.code))?'Internet yo‘q. Parol bilan kirish uchun internet kerak.':'Login yoki parol noto‘g‘ri.'});
 };
 
 
 // ===== QULF: tugmalar =====
+function setShow(v){$('setBox').hidden=!v;$('setBtn').setAttribute('aria-expanded',v);if(!v){pwShow(false);$('bioMsg').textContent=''}}
+function pwShow(v){$('pwBox').hidden=!v;$('pwBtn').setAttribute('aria-expanded',v);$('pwMsg').textContent='';$('pwMsg').style.color='';if(!v)['pwOld','pwNew','pwNew2'].forEach(i=>{$(i).value='';$(i).type='password'})}
 function bioUi(){
-  const f=YUZ.can(),can=QULF.ok||f,s=!!(auth&&auth.currentUser),on=QULF.on();$('bioGo').hidden=owner||!(on&&s);$('bioGo').textContent=YUZ.saved?'🙂 Yuz bilan kirish':'🔢 PIN yoki barmoq bilan kirish';
-  let no=false;try{no=localStorage.getItem('qulfNo')==='1'}catch(e){}
-  $('bioAsk').hidden=!owner||!can||on||no;$('bioFace').hidden=$('bioSetF').hidden=!f;$('bioYes').hidden=$('bioSetB').hidden=!QULF.ok;if(on)$('bioSetF').hidden=$('bioSetB').hidden=true;$('bioSet').hidden=!on;$('bioSet').textContent=(YUZ.saved?'🙂 Yuz bilan':'🔢 PIN yoki barmoq bilan')+' kirish yoqilgan. O‘chirish'}
-async function bioOpen(auto){
-  if(QULF.busy||!QULF.on()||!QULF.locked||!auth.currentUser)return;QULF.busy=true;$('authErr').textContent='';
-  try{await QULF.ask();QULF.locked=false;onUser(auth.currentUser)}catch(e){if(e&&e.cancel);else if(YUZ.saved&&e&&e.message)$('authErr').textContent=e.message;else if(!auto)$('authErr').textContent='Tasdiqlanmadi. Qayta urinib ko‘ring yoki parol bilan kiring.'}
-  QULF.busy=false}
-function bioLock(){if(!QULF.on()||!owner)return;QULF.locked=true;$('pass').value='';onUser(null)}
-async function bioOn(m,face){m.style.color='';m.textContent=face?'':'Telefon so‘raganini tasdiqlang…';
-  try{await(face?QULF.enableFace():QULF.enable());m.style.color='var(--ok)';m.textContent='✅ Yoqildi. Keyingi safar shunday kirasiz.';setTimeout(bioUi,1800)}
-  catch(e){m.textContent=e&&e.cancel?'Bekor qilindi.':face&&e&&e.message?e.message:face?'Yoqilmadi. Qayta urinib ko‘ring.':'Yoqilmadi. Telefon sozlamasida ekran qulfi (PIN) borligini tekshiring.'}}
-$('bioGo').onclick=()=>bioOpen(false);
-$('bioYes').onclick=()=>bioOn($('bioMsg'));$('bioFace').onclick=()=>bioOn($('bioMsg'),true);$('bioSetB').onclick=()=>bioOn($('pwMsg'));$('bioSetF').onclick=()=>bioOn($('pwMsg'),true);
-$('bioNo').onclick=()=>{try{localStorage.setItem('qulfNo','1')}catch(e){}$('bioAsk').hidden=true};
-$('bioSet').onclick=async()=>{const m=$('pwMsg');
-  try{await QULF.ask();await QULF.disable();m.style.color='';m.textContent='O‘chirildi. Endi parol so‘raladi.';try{localStorage.setItem('qulfNo','1')}catch(e){}bioUi()}catch(e){m.textContent='O‘chirilmadi. Avval tasdiqlang.'}};
+  for(const [m,can,no] of [['y',YUZ.can(),'Bu telefonda kamera ochilmaydi'],['b',QULF.ok,'Avval telefonda ekran qulfini yoqing']]){const M=m.toUpperCase(),on=QULF.has(m),b=$('bt'+M);
+    b.textContent=on?'O‘chirish':'Yoqish';b.className=on?'s':'';b.disabled=!on&&!can;$('st'+M+'t').textContent=on?'✅ Yoqilgan':can?'O‘chirilgan':no}}
+async function bioOpen(auto,m){
+  m=m||QULF.nx;if(!m||!QULF.has(m))m=QULF.def();if(QULF.busy||!QULF.has(m)||!QULF.locked||!auth.currentUser)return;QULF.busy=true;$('authErr').textContent='';let er=null;
+  try{await QULF.ask(m);QULF.locked=false;try{localStorage.setItem('qulfOx',m)}catch(e){}onUser(auth.currentUser)}catch(e){er=e||{}}
+  QULF.busy=false;QULF.nx=null;late();if(!er)return;
+  if(QULF.has(m==='y'?'b':'y'))QULF.nx=m==='y'?'b':'y';// keyingi urinishda ikkinchi usul
+  $('authErr').textContent=((m==='y'&&!er.cancel&&er.message||'').replace(/Qayta urinib ko‘ring yoki parol bilan kiring\./,'')+' Qayta urinish uchun yuqoridagi belgini bosing yoki parolni yozing.').trim();
+  if(m==='y'&&QULF.has('b')&&!QULF.aw&&!document.hidden)return bioOpen(true,'b')}// yuz bo‘lmasa, barmoq/PIN o‘zi so‘raladi
+// Chiqish tugmasi: ma’lumot ham ekrandan tozalanadi
+function bioLock(){if(!QULF.on()||!owner)return;QULF.locked=true;$('pass').value='';$('authErr').textContent='';onUser(null)}
+// Ilovadan chiqilganda: darhol qulf. Ochiq oyna va yozilganlar joyida qoladi, ochilganda o‘sha yerdan davom etadi
+let softY=0;
+function lockNow(){if(!owner)return;softY=scrollY;QULF.locked=QULF.soft=true;$('pass').value='';$('authErr').textContent='';if(document.activeElement)document.activeElement.blur();if(window.KOM)KOM.hold(true);owner=false;shell()}
+function shell(){document.body.classList.toggle('owner',owner);$('auth').hidden=owner;$('mode').hidden=$('setBtn').hidden=!owner;if(!owner)setShow(false);bioUi()}
+// Telefonning tasdiqlash oynasi sahifani bir zum berkitishi mumkin; shundan keyin ham ko‘rinmasa, qulflaymiz
+const late=()=>setTimeout(()=>{if(document.hidden&&owner&&!QULF.busy)lockNow()},1200);
+async function bioSet(m){
+  if(QULF.busy)return;QULF.busy=true;const t=$('bioMsg'),off=QULF.has(m),f=m==='y';t.style.color='';t.textContent=f?'':'Telefon so‘raganini tasdiqlang…';
+  try{if(off){await QULF.ask(m);await QULF.disable(m)}else await(f?QULF.enableFace():QULF.enable());
+    t.style.color='var(--ok)';t.textContent=off?(QULF.on()?'O‘chirildi.':'O‘chirildi. Endi parol so‘raladi.'):'✅ Yoqildi. Keyingi safar shunday kirasiz.'}
+  catch(e){t.textContent=e&&e.cancel?'Bekor qilindi.':f&&e&&e.message?e.message:off?'O‘chirilmadi. Avval tasdiqlang.':f?'Yoqilmadi. Qayta urinib ko‘ring.':'Yoqilmadi. Telefon sozlamasida ekran qulfi (PIN) borligini tekshiring.'}
+  QULF.busy=false;bioUi();late()}
+for(const M of 'YB')$('bt'+M).onclick=e=>bioSet(e.currentTarget.dataset.m);
+$('lsT').onclick=document.querySelector('#auth .lk').onclick=()=>bioOpen(false);
+$('setBtn').onclick=()=>{const v=$('setBox').hidden;setShow(v);if(v)scrollTo({top:0,behavior:'smooth'})};$('setNo').onclick=()=>{setShow(false);$('setBtn').focus()};
 if(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(v=>{QULF.ok=!!v;bioUi()}).catch(()=>{});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')QULF.t=Date.now();else if(QULF.on()&&owner&&QULF.t&&Date.now()-QULF.t>5*60000){bioLock();setTimeout(()=>bioOpen(true),400)}});
+// aw: odam ilovadan haqiqatan chiqqan (telefonning PIN oynasi yoki kamera ruxsati emas)
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){QULF.aw=!QULF.busy||!!YUZ.st;if(!QULF.busy)lockNow();return}
+  if(!QULF.aw)return;if(!QULF.locked||!QULF.on()){QULF.aw=false;return}
+  let n=0;const go=()=>{if(document.hidden)return;if((QULF.busy||!document.hasFocus())&&n++<20)return setTimeout(go,200);QULF.aw=false;QULF.nx=null;bioOpen(true)};setTimeout(go,300)});
+addEventListener('pagehide',lockNow);
 
 // ===== OYLIK: shaxsiy davomat, stavka, avans, xarajat (faqat Firebase) =====
 const OK=['att','avs','xrj','rate','ovt'];
@@ -452,8 +480,8 @@ oRender();
 
 // Parolni o'zgartirish (Firebase): joriy parolni tasdiqlab, yangisini qo'yadi
 document.querySelectorAll('.eyeb').forEach(b=>b.onclick=()=>{const i=$(b.dataset.t);i.type=i.type==='password'?'text':'password'});
-$('pwBtn').onclick=()=>{$('pwBox').hidden=!$('pwBox').hidden;$('pwMsg').textContent='';$('pwMsg').style.color=''};
-$('pwNo').onclick=()=>{$('pwBox').hidden=true;['pwOld','pwNew','pwNew2'].forEach(i=>$(i).value='')};
+$('pwBtn').onclick=()=>pwShow($('pwBox').hidden);
+$('pwNo').onclick=()=>pwShow(false);
 $('pwBox').onsubmit=async e=>{e.preventDefault();const m=$('pwMsg');m.style.color='';const o=$('pwOld').value,n=$('pwNew').value;
   if(n.length<6){m.textContent='Yangi parol kamida 6 belgi bo‘lsin.';return}
   if(n!==$('pwNew2').value){m.textContent='Yangi parollar bir xil emas.';return}
@@ -461,7 +489,7 @@ $('pwBox').onsubmit=async e=>{e.preventDefault();const m=$('pwMsg');m.style.colo
   const u=auth&&auth.currentUser;if(!u){m.textContent='Avval kiring.';return}
   m.textContent='Saqlanmoqda…';
   try{await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,o));await u.updatePassword(n);
-    ['pwOld','pwNew','pwNew2'].forEach(i=>$(i).value='');m.style.color='#16a34a';m.textContent='✅ Parol almashtirildi. Keyingi kirishda yangi parolni yozing.';setTimeout(()=>{$('pwBox').hidden=true},2500)}
+    ['pwOld','pwNew','pwNew2'].forEach(i=>$(i).value='');m.style.color='#16a34a';m.textContent='✅ Parol almashtirildi. Keyingi kirishda yangi parolni yozing.';setTimeout(()=>pwShow(false),2500)}
   catch(er){const c=String(er&&er.code||'');m.textContent=/wrong-password|invalid-credential|invalid-login/.test(c)?'Hozirgi parol noto‘g‘ri.':/weak-password/.test(c)?'Parol juda oddiy. Kuchliroq yozing.':/too-many/.test(c)?'Juda ko‘p urinish. Biroz kutib qayta urinib ko‘ring.':'Almashmadi. Internetni tekshiring.'}
 };
 $('month').onchange=render;
@@ -847,7 +875,7 @@ function open(type,id,t0){
 }
 const close=()=>{cur=null;$('dlg').close()};
 const book=a=>{fin=a.map(([s,v])=>({ty:s.ty,n:s.n,v,a:after(s,v)}));act('',()=>a.forEach(([s,v])=>pay(s,v)),1);open('done')};
-$('dlg').addEventListener('close',()=>cur=null);$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))close()});
+let held=null,skip=0;$('dlg').addEventListener('close',()=>{if(skip){skip--;return}cur=null});$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))close()});
 R0.addEventListener('input',e=>{const x=e.target;if(x.id==='cut')fcOut();if('money' in x.dataset){x.value=fin2(x.value);const v=dig(x.value);if(x.dataset.v){sel[x.dataset.v].v=+v||0;$('p-'+x.dataset.v).textContent=after(find(x.dataset.v),+v);tot()}if(x.id==='amt'&&$('aft'))$('aft').textContent=after(find(cur.id),+v);if(x.id.startsWith('k-'))calcOut()}});
 const saveTel=()=>{const v=$('tel').value.replace(/[^\d ]/g,'').trim();let s=H().sv.find(x=>x.ty==='telefon');if(!v)return s;if(!s){s=mk('x'+Date.now(),'telefon','Telefon',v,{fee:0,due:off(30),day:new Date(off(30)).getDate()});H().sv.push(s)}s.acc=v;keep();return s};
 R0.addEventListener('change',e=>{const x=e.target;if(x.dataset.s){sel[x.dataset.s].on=x.checked;drawPay();const c=$('c-'+x.dataset.s);if(c)c.focus({preventScroll:true})}
@@ -908,7 +936,9 @@ const drawPal=()=>{const p=document.documentElement.dataset.p;$('pal').innerHTML
 const on=n=>{off2();node=n;node.on('value',x=>{const v=x.val(),j=v&&v.j;if(loaded&&j===JSON.stringify(S))return;let z=null;if(j)try{z=JSON.parse(j)}catch(e){}
     S=z&&Array.isArray(z.homes)&&z.homes.length?z:blank();loaded=true;sel={};if(S.pal&&S.pal!==document.documentElement.dataset.p)RANG(S.pal);draw()},()=>say('Kommunal ma’lumoti o‘qilmadi. Firebase qoidalarini tekshiring.'))};
 const off2=()=>{if(node)node.off();node=null;loaded=false;S=blank();sel={};prev=null;shown=null;if(cur)close();$('toast').hidden=true;draw()};
-let raf=0;window.KOM={draw:()=>{if(host.hidden||raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!cur||cur.type!=='done')draw()})},open:()=>draw(),user:o=>{if(o){if(!node)on(ref.child('kom'))}else if(node)off2()}};
+let raf=0;window.KOM={draw:()=>{if(host.hidden||raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!cur||cur.type!=='done')draw()})},open:()=>draw(),// qulf: ochiq oyna yashiriladi (true), ochilganda qaytadi (false), butunlay chiqilsa unutiladi (null)
+  hold(v){if(v){if($('dlg').open){held=cur;skip++;$('dlg').close()}}else{if(v===false&&held){cur=held;$('dlg').showModal()}held=null}},
+  user:o=>{if(o){if(!node)on(ref.child('kom'))}else if(node)off2()}};
 draw();
 if(typeof owner!=='undefined'&&owner)KOM.user(true);
 })();
