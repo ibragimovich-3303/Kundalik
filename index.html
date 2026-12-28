@@ -93,7 +93,7 @@ html[data-p=oq]{--g:linear-gradient(135deg,#123f8a,#1b5fc2 60%,#3b83e6);--acc2:#
 button{color:var(--on)}.mk .no,.mk .hf{color:#fff}
 .hero2,#intro,body:not(.owner) #auth:not([hidden]){background:var(--g)!important}.hero2{box-shadow:0 14px 30px #0005}
 .chr .b1{background:var(--acc)}.chr .b2{background:var(--b2)}#tabO .lg u[style*="3b4cca"]{background:var(--acc)!important}#tabO .lg u[style*="f59e0b"]{background:var(--b2)!important}
-#setBtn{padding:0;width:48px;min-height:48px;display:grid;place-items:center}#setBtn[hidden],.klr[hidden],#pwBox[hidden]{display:none}#setBtn svg{width:25px;height:25px}#setBtn[aria-expanded=true]{background:var(--acc);color:var(--on)}#setBox{margin-top:6px}.klr{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.klr>div{flex:1;min-width:0}.klr b,.klr small{display:block}.klr button{width:auto;flex:none;padding:10px 16px}.klr button:disabled{opacity:.45}#pwBox{display:grid;gap:10px}#bioMsg:empty,#pwMsg:empty{display:none}#setBox .s{color:var(--acc)}#yuz{position:fixed;inset:0;z-index:98;background:var(--g);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}#yuz .yr{position:relative;width:min(72vw,300px);aspect-ratio:1;margin-bottom:10px}#yuz video{position:absolute;inset:5%;width:90%;height:90%;object-fit:cover;border-radius:50%;transform:scaleX(-1);background:#0006}#yuz svg{position:absolute;inset:0}#yuz circle{fill:none;stroke:#ffffff38;stroke-width:3}#yuz .yp{stroke:#fff;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .3s}#yuz b{font-size:21px;font-weight:800;min-height:30px}#yuz p{margin:0;min-height:44px;opacity:.9;max-width:300px}#yuz button{width:auto;min-width:180px;background:#ffffff26;color:#fff}.pw button,body:not(.owner) #auth .pw button{color:var(--ink)}body:not(.owner) #tabK{display:none}
+#setBtn{padding:0;width:48px;min-height:48px;display:grid;place-items:center}#setBtn[hidden],.klr[hidden],#pwBox[hidden]{display:none}#setBtn svg{width:25px;height:25px}#setBtn[aria-expanded=true]{background:var(--acc);color:var(--on)}#setBox{margin-top:6px}.klr{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.klr>div{flex:1;min-width:0}.klr b,.klr small{display:block}.klr button{width:auto;flex:none;padding:10px 16px}.klr button:disabled{opacity:.45}#pwBox,#tkBox,#tkKey,#tkForm{display:grid;gap:10px}#tkBox p{margin:0}#tkBox .mut{font-size:13.5px}#tkMsg{overflow-wrap:anywhere}#tkMsg:empty{display:none}#bioMsg:empty,#pwMsg:empty{display:none}#setBox .s{color:var(--acc)}#yuz{position:fixed;inset:0;z-index:98;background:var(--g);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}#yuz .yr{position:relative;width:min(72vw,300px);aspect-ratio:1;margin-bottom:10px}#yuz video{position:absolute;inset:5%;width:90%;height:90%;object-fit:cover;border-radius:50%;transform:scaleX(-1);background:#0006}#yuz svg{position:absolute;inset:0}#yuz circle{fill:none;stroke:#ffffff38;stroke-width:3}#yuz .yp{stroke:#fff;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .3s}#yuz b{font-size:21px;font-weight:800;min-height:30px}#yuz p{margin:0;min-height:44px;opacity:.9;max-width:300px}#yuz button{width:auto;min-width:180px;background:#ffffff26;color:#fff}.pw button,body:not(.owner) #auth .pw button{color:var(--ink)}body:not(.owner) #tabK{display:none}
 #tabK{display:block;margin-top:6px}#adWrap{margin:26px 0 0}
 </style>
 <script>
@@ -115,7 +115,17 @@ function RANG(p){if(!RANGLAR.some(x=>x[0]===p))p='kok';document.documentElement.
   <div class="pw"><input id="pwOld" type="password" placeholder="Hozirgi parol" autocomplete="current-password" required><button type="button" class="eyeb" data-t="pwOld" aria-label="Ko‘rsatish">👁</button></div>
   <div class="pw"><input id="pwNew" type="password" placeholder="Yangi parol (kamida 6 belgi)" autocomplete="new-password" required><button type="button" class="eyeb" data-t="pwNew" aria-label="Ko‘rsatish">👁</button></div>
   <div class="pw"><input id="pwNew2" type="password" placeholder="Yangi parolni takrorlang" autocomplete="new-password" required><button type="button" class="eyeb" data-t="pwNew2" aria-label="Ko‘rsatish">👁</button></div>
-  <button>Parolni saqlash</button><button type="button" class="s" id="pwNo">Bekor qilish</button><p id="pwMsg" class="err" role="status"></p></form></section>
+  <button>Parolni saqlash</button><button type="button" class="s" id="pwNo">Bekor qilish</button><p id="pwMsg" class="err" role="status"></p></form>
+<button type="button" class="s" id="tkBtn" aria-expanded="false" aria-controls="tkBox">👥 Boshqalarning parolini tiklash</button>
+<div id="tkBox" hidden>
+  <div id="tkKey"><p class="mut" id="tkHow">Bir martalik sozlash: Firebase’dan olgan kalit faylingizni tanlang. Kalit faqat shu telefonda qoladi.</p><button type="button" id="tkPick">Kalit faylini tanlash</button><input type="file" id="tkFile" hidden></div>
+  <form id="tkForm" autocomplete="off" hidden><p class="mut">Oylik hisobda parolini unutgan odamning logini:</p><input id="tkLg" placeholder="Login" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="20" required>
+    <div class="pw"><input id="tkPw" placeholder="Yangi parol (kamida 6 belgi)" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="40" required><button type="button" id="tkGen" aria-label="Boshqa parol o‘ylab topish">🎲</button></div>
+    <button id="tkGo">Topish</button></form>
+  <p id="tkMsg" class="err" role="status"></p>
+  <button type="button" id="tkCopy" hidden>Login va parolni nusxalash</button>
+  <button type="button" class="s" id="tkDel" hidden>Kalitni telefondan o‘chirish</button>
+</div></section>
 <p id="msg" role="status">Yuklanmoqda…</p>
 <form id="auth" class="card" hidden>
   <img src="icon-192.png" alt="" class="lk"><h2 class="lt">Oybekning oylik rasxodi</h2><p class="ls" id="lsT">Faqat egasi kira oladi</p>
@@ -205,8 +215,9 @@ const YUZ={saved:null,F:null,st:null,off:false,T:.42,
     this.F=F},
   // bitta kadr: n = yuzlar soni, y = bosh burilishi (0 to‘g‘ri, minus o‘ngga, plyus chapga), d = yuz o‘lchovi
   async look(desc){const v=this.el().querySelector('video');let q=this.F.detectAllFaces(v,this.O).withFaceLandmarks();if(desc)q=q.withFaceDescriptors();const r=await q;if(r.length!==1)return {n:r.length};
-    // burilish ko‘z chizig‘i bo‘ylab o‘lchanadi: rasmni yoki boshni shunchaki qiyshaytirish burilish hisoblanmaydi
-    const p=r[0].landmarks.positions,a=p[36],ux=p[45].x-a.x,uy=p[45].y-a.y;return {n:1,w:r[0].detection.relativeBox.width,y:((p[30].x-a.x)*ux+(p[30].y-a.y)*uy)/(ux*ux+uy*uy)-.5,d:r[0].descriptor}},
+    // burilish ikki xil o‘lchanadi (y ko‘zlar, j jag‘ chizig‘i bo‘ylab), r = boshning qiyshayishi (gradus), s va a = yuz eni/bo‘yi: qog‘oz rasm burilsa torayib ketadi
+    const p=r[0].landmarks.positions,f=(a,z)=>{const x=p[z].x-p[a].x,y=p[z].y-p[a].y;return ((p[30].x-p[a].x)*x+(p[30].y-p[a].y)*y)/(x*x+y*y)-.5},ex=p[45].x-p[36].x,ey=p[45].y-p[36].y;
+    const bx=r[0].detection.box;return {n:1,w:r[0].detection.relativeBox.width,a:bx.width/bx.height,y:f(36,45),j:f(1,15),r:Math.atan2(ey,ex)*57.3,s:Math.hypot(ex,ey)/Math.hypot(p[8].x-(p[36].x+p[45].x)/2,p[8].y-(p[36].y+p[45].y)/2),d:r[0].descriptor}},
   dist(d){return Math.min(...this.saved.map(s=>this.F.euclideanDistance(s,d)))},
   hint(f){return f.n>1?'Kadrda faqat siz bo‘ling':f.n<1?'Yuzingiz ko‘rinmayapti. Yorug‘roq joyda, kameraga qarang':f.w<.2?'Telefonni yuzingizga yaqinroq tuting':''},
   async open(fn){const e=this.el();if(!this.can())throw new Error('Bu telefonda kamera ochilmadi.');this.off=false;e.hidden=false;this.say('Kamera ochilmoqda…','',0);
@@ -222,16 +233,19 @@ const YUZ={saved:null,F:null,st:null,off:false,T:.42,
     while(S.length<5){this.chk(t0,60000);const f=await this.look(true),h=this.hint(f);if(!h&&Math.abs(f.y)<.13){if(S.length&&this.F.euclideanDistance(S[0],f.d)>.4){S.length=0;y0=0}S.push(f.d);y0+=(f.y-y0)/S.length;this.say(null,'Qimirlamay turing',S.length*12)}else this.say(null,h||'Boshingizni to‘g‘ri tuting');await this.wait(180)}
     for(const [t,k,p] of [['Boshingizni sekin o‘ngga buring →',-1,80],['Endi sekin chapga buring ←',1,100]]){this.say(t,'');for(;;){this.chk(t0,60000);const f=await this.look(true),h=this.hint(f);if(!h&&(f.y-y0)*k>.1&&this.F.euclideanDistance(S[0],f.d)<.55){S.push(f.d);this.say(null,'',p);break}this.say(null,h);await this.wait(60)}}
     return S.map(d=>Array.from(d,x=>+x.toFixed(4)))})},
-  verify(){return this.open(async()=>{const t0=performance.now(),ask=()=>this.say(k<0?'Boshingizni sekin o‘ngga buring →':'Boshingizni sekin chapga buring ←','Rasm emasligingizni tekshiryapman');let k=crypto.getRandomValues(new Uint8Array(1))[0]&1?-1:1,ok=0,bad=0,y0=0,seen=0,turned=false,lost=0,t2=0;
+  verify(){return this.open(async()=>{const t0=performance.now(),ask=()=>this.say(k<0?'Boshingizni sekin o‘ngga buring →':'Boshingizni sekin chapga buring ←','Rasm emasligingizni tekshiryapman');let k=crypto.getRandomValues(new Uint8Array(1))[0]&1?-1:1,ok=0,bad=0,y0=0,j0=0,r0=0,s0=0,a0=0,d0=0,tn=0,seen=0,turned=false,lost=0,t2=0;
     this.say('Kameraga to‘g‘ri qarang','');
     for(;;){this.chk(t0,40000);const phase=ok<2?1:turned?3:2,f=await this.look(phase!==2),h=this.hint(f),now=performance.now();
-      if(h){this.say(null,h);if(f.n>1||(phase>1&&now-seen>900)){ok=0;turned=false;y0=0;if(phase>1&&++lost>2)throw new Error('Yuz kadrdan chiqib ketdi. Qayta urinib ko‘ring.');this.say('Kameraga to‘g‘ri qarang',null,0)}await this.wait(80);continue}
+      if(h){this.say(null,h);if(f.n>1||(phase>1&&now-seen>900)){ok=0;turned=false;y0=j0=r0=s0=a0=d0=tn=0;if(phase>1&&++lost>2)throw new Error('Yuz kadrdan chiqib ketdi. Qayta urinib ko‘ring.');this.say('Kameraga to‘g‘ri qarang',null,0)}await this.wait(80);continue}
       seen=now;
       if(phase===1){if(Math.abs(f.y)>.14){this.say(null,'Boshingizni to‘g‘ri tuting');continue}
-        if(this.dist(f.d)<=this.T){y0+=f.y/2;ok++;this.say(null,'Tanidim…',ok*30);if(ok===2){t2=0;ask()}}
-        else{ok=0;y0=0;this.say(null,'Tekshirilmoqda…',0);if(++bad>9)throw new Error('Yuz mos kelmadi. Qayta urinib ko‘ring yoki parol bilan kiring.')}}
-      else if(phase===2){t2=t2||now;if(now-t2>8000){k=-k;t2=now;ask()}else if(now-t2>4000)this.say(null,'Boshingizni yana ko‘proq buring');
-        if((f.y-y0)*k>.12){const g=await this.look(true);if(g.n===1&&this.dist(g.d)<.55){turned=true;this.say('Yana kameraga qarang','',80)}}}
+        if(this.dist(f.d)<=this.T){y0+=f.y/2;j0+=f.j/2;r0+=f.r/2;s0+=f.s/2;a0+=f.a/2;d0+=this.dist(f.d)/2;ok++;this.say(null,'Tanidim…',ok*30);if(ok===2){t2=0;ask()}}
+        else{ok=0;y0=j0=r0=s0=a0=d0=0;this.say(null,'Tekshirilmoqda…',0);if(++bad>9)throw new Error('Yuz mos kelmadi. Qayta urinib ko‘ring yoki parol bilan kiring.')}}
+      else if(phase===2){t2=t2||now;if(now-t2>8000){k=-k;t2=now;ask()}else if(Math.abs(f.r-r0)>12)this.say(null,'Boshingizni qiyshaytirmay, faqat yon tomonga buring');else if(now-t2>4000)this.say(null,'Boshingizni yana ko‘proq buring');
+        // rasmni qiyshaytirish yoki bitta xato kadr yetmaydi: ikkala o‘lchov ham ketma-ket 3 kadrda burilishni ko‘rsatishi kerak
+        // va burilgan yuz ham egasiniki bo‘lib qolishi kerak (yon burilgan rasmda yuz buzilib, o‘lchov uzoqlashadi)
+        const T=g=>g.n===1&&(g.y-y0)*k>.12&&(g.j-j0)*k>.12&&Math.abs(g.r-r0)<12&&g.s>s0*.82&&g.s<s0*1.15&&g.a>a0*.91;
+        tn=T(f)?tn+1:0;if(tn>=3){const g=await this.look(true);if(T(g)&&this.dist(g.d)<Math.min(.48,Math.max(.3,d0+.1))){turned=true;this.say('Yana kameraga qarang','',80)}else tn=0}}
       else if(Math.abs(f.y-y0)<.1){if(this.dist(f.d)<=this.T){this.say('Xush kelibsiz','',100);await this.wait(250);return true}if(++bad>9)throw new Error('Yuz mos kelmadi. Qayta urinib ko‘ring yoki parol bilan kiring.')}
       await this.wait(30)}})}
 };
@@ -370,7 +384,7 @@ $('auth').onsubmit=e=>{e.preventDefault();
 
 
 // ===== QULF: tugmalar =====
-function setShow(v){$('setBox').hidden=!v;$('setBtn').setAttribute('aria-expanded',v);if(!v){pwShow(false);$('bioMsg').textContent=''}}
+function setShow(v){$('setBox').hidden=!v;$('setBtn').setAttribute('aria-expanded',v);if(!v){pwShow(false);$('bioMsg').textContent='';tkShow(false)}}
 function pwShow(v){$('pwBox').hidden=!v;$('pwBtn').setAttribute('aria-expanded',v);$('pwMsg').textContent='';$('pwMsg').style.color='';if(!v)['pwOld','pwNew','pwNew2'].forEach(i=>{$(i).value='';$(i).type='password'})}
 function bioUi(){
   for(const [m,can,no] of [['y',YUZ.can(),'Bu telefonda kamera ochilmaydi'],['b',QULF.ok,'Avval telefonda ekran qulfini yoqing']]){const M=m.toUpperCase(),on=QULF.has(m),b=$('bt'+M);
@@ -389,6 +403,52 @@ let softY=0;
 function lockNow(){if(!owner)return;softY=scrollY;QULF.locked=QULF.soft=true;$('pass').value='';$('authErr').textContent='';if(document.activeElement)document.activeElement.blur();if(window.KOM)KOM.hold(true);owner=false;shell()}
 function shell(){document.body.classList.toggle('owner',owner);$('auth').hidden=owner;$('mode').hidden=$('setBtn').hidden=!owner;if(!owner)setShow(false);bioUi()}
 // Telefonning tasdiqlash oynasi sahifani bir zum berkitishi mumkin; shundan keyin ham ko‘rinmasa, qulflaymiz
+// ===== ADMIN: Oylik hisobda parolini unutgan odamga yangi parol qo‘yish =====
+// Kalit (service account) hech qayerga yuborilmaydi: brauzer omboriga qayta o‘qib bo‘lmaydigan ko‘rinishda yoziladi, faqat imzo qo‘yishga yaraydi
+const ADM={k:null,t:null,u:null,DOM:'@rasxod.uz',
+  db(f){return new Promise((ok,no)=>{const o=indexedDB.open('kundalik_admin',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onerror=()=>no(o.error);o.onsuccess=()=>{const d=o.result,t=d.transaction('k','readwrite'),q=f(t.objectStore('k'));t.oncomplete=()=>{d.close();ok(q.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}}})},
+  b64u:x=>btoa(typeof x==='string'?unescape(encodeURIComponent(x)):String.fromCharCode(...new Uint8Array(x))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
+  err(t){const e=new Error(t);e.adm=true;return e},
+  async read(file){let j;if(file.size>20000)throw this.err('Bu kalit fayli emas.');try{j=JSON.parse(await file.text())}catch(e){throw this.err('Bu kalit fayli emas. Firebase’dan yuklangan .json faylni tanlang.')}
+    if(j.type!=='service_account'||!j.private_key||!j.client_email)throw this.err('Bu kalit fayli emas. Firebase’dan yuklangan .json faylni tanlang.');
+    if(j.project_id!==CONFIG.projectId)throw this.err('Bu boshqa loyihaning kaliti: '+j.project_id+'. Kerakligi: '+CONFIG.projectId+'.');
+    const der=Uint8Array.from(atob(j.private_key.replace(/-----[^-]+-----|\s/g,'')),c=>c.charCodeAt(0));
+    return{key:await crypto.subtle.importKey('pkcs8',der,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['sign']),mail:j.client_email,kid:j.private_key_id}},
+  // Google’dan 1 soatlik ruxsat olinadi
+  async token(){if(this.t&&this.t.till>Date.now())return this.t.v;let last;
+    for(const url of ['https://oauth2.googleapis.com/token','https://www.googleapis.com/oauth2/v4/token']){const n=Math.floor(Date.now()/1000),h=this.b64u(JSON.stringify({alg:'RS256',typ:'JWT',kid:this.k.kid}))+'.'+this.b64u(JSON.stringify({iss:this.k.mail,scope:'https://www.googleapis.com/auth/identitytoolkit',aud:url,iat:n,exp:n+3600}));
+      const sg=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',this.k.key,new TextEncoder().encode(h));let r;
+      try{r=await fetch(url,{method:'POST',body:new URLSearchParams({grant_type:'urn:ietf:params:oauth:grant-type:jwt-bearer',assertion:h+'.'+this.b64u(sg)})})}catch(e){last=e;continue}
+      const j=await r.json().catch(()=>({}));if(j.access_token){this.t={v:j.access_token,till:Date.now()+3e6};return j.access_token}
+      throw this.err(/timeframe|iat|exp|short-lived/i.test(j.error_description||'')?'Telefonning soati noto‘g‘ri. Avtomatik vaqtni yoqing.':'Google bu kalitni qabul qilmadi. Firebase’dan yangi kalit oling.')}
+    throw this.err(navigator.onLine===false?'Internet yo‘q.':'Google bilan bog‘lanib bo‘lmadi. Internetni tekshiring.')},
+  async call(m,b){const tk=await this.token();let r;try{r=await fetch('https://identitytoolkit.googleapis.com/v1/projects/'+CONFIG.projectId+'/accounts:'+m,{method:'POST',headers:{Authorization:'Bearer '+tk,'Content-Type':'application/json'},body:JSON.stringify(b)})}catch(e){throw this.err('Google bilan bog‘lanib bo‘lmadi. Internetni tekshiring.')}
+    const j=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401)this.t=null;throw this.err(r.status===401||r.status===403?'Kalitga ruxsat berilmagan. Firebase’dan yangi kalit oling.':/WEAK_PASSWORD/.test(JSON.stringify(j))?'Parol juda oddiy. Kuchliroq yozing.':'Bajarilmadi ('+r.status+'). Birozdan keyin qayta urinib ko‘ring.')}return j},
+  async find(lg){const j=await this.call('lookup',{email:[lg+this.DOM]});return (j.users||[])[0]||null},
+  gen(){const w=['olma','anor','gilos','lola','bahor','daryo','quyosh','kabutar','tarvuz','yulduz'],r=crypto.getRandomValues(new Uint32Array(2));return w[r[0]%w.length]+String(10000+r[1]%90000)}};
+const tkSay=(t,ok)=>{const m=$('tkMsg');m.textContent=t;m.style.color=ok?'var(--ok)':''};
+function tkReset(){ADM.u=null;$('tkGo').textContent='Topish';$('tkCopy').hidden=true}
+function tkShow(v){$('tkBox').hidden=!v;$('tkBtn').setAttribute('aria-expanded',v);tkSay('');tkReset();$('tkLg').value='';$('tkPw').value=v?ADM.gen():'';$('tkKey').hidden=!!ADM.k;$('tkForm').hidden=$('tkDel').hidden=!ADM.k;$('tkDel').textContent='Kalitni telefondan o‘chirish'}
+$('tkBtn').onclick=async()=>{const v=$('tkBox').hidden;if(v&&!ADM.k)try{ADM.k=await ADM.db(s=>s.get('sa'))||null}catch(e){}tkShow(v)};
+$('tkPick').onclick=()=>{QULF.pick=Date.now();$('tkFile').click()};
+$('tkFile').addEventListener('cancel',()=>{if(!document.hidden)QULF.pick=0});
+$('tkFile').onchange=async e=>{const f=e.target.files[0];if(!document.hidden)QULF.pick=0;if(!f)return;tkSay('Kalit tekshirilmoqda…',true);const was=ADM.k;
+  try{ADM.k=await ADM.read(f);ADM.t=null;await ADM.find('oybek');await ADM.db(s=>s.put(ADM.k,'sa'));tkShow(true);tkSay('✅ Kalit ishlayapti va shu telefonga saqlandi. Endi yuklab olingan kalit faylini telefondan o‘chiring.',true)}
+  catch(x){ADM.k=was;tkSay(x&&x.adm?x.message:'Kalit o‘qilmadi. Faylni Firebase’dan qayta yuklab oling.')}
+  e.target.value=''};
+$('tkGen').onclick=()=>{$('tkPw').value=ADM.gen();tkReset();tkSay('')};
+$('tkLg').oninput=$('tkPw').oninput=()=>{if(ADM.u||!$('tkCopy').hidden){tkReset();tkSay('')}};
+$('tkForm').onsubmit=async e=>{e.preventDefault();const lg=$('tkLg').value.trim().toLowerCase().replace(ADM.DOM,''),pw=$('tkPw').value.trim(),b=$('tkGo');$('tkCopy').hidden=true;
+  if(!/^[a-z0-9._]{3,20}$/.test(lg)){tkSay('Loginni to‘g‘ri yozing (lotin harflari yoki raqam).');return}
+  if(pw.length<6){tkSay('Parol kamida 6 belgi bo‘lsin.');return}
+  if(auth.currentUser&&String(auth.currentUser.email).toLowerCase()===lg+ADM.DOM){tkSay('Bu sizning o‘z loginingiz. Uni tepadagi “Parolni o‘zgartirish” dan almashtiring.');return}
+  b.disabled=true;try{
+    if(!ADM.u){tkSay('Qidirilmoqda…',true);const u=await ADM.find(lg);if(!u){tkSay('Bunday login topilmadi. Harflarini tekshiring.');return}
+      const dt=x=>{const d=new Date(+x);return x&&!isNaN(d)?p2(d.getDate())+'.'+p2(d.getMonth()+1)+'.'+d.getFullYear():'—'};ADM.u={id:u.localId,lg};b.textContent='Ha, parolini almashtirish';tkSay('Topildi: '+lg+'. Ochilgan: '+dt(u.createdAt)+', oxirgi kirgan: '+dt(u.lastLoginAt)+'. Yangi parol: '+pw,true);return}
+    tkSay('Almashtirilmoqda…',true);await ADM.call('update',{localId:ADM.u.id,password:pw});ADM.last='Oylik hisob\nLogin: '+lg+'\nYangi parol: '+pw+'\nKirgach, sozlamadan o‘zingizga boshqa parol qo‘ying.';tkReset();$('tkCopy').hidden=false;tkSay('✅ '+lg+' uchun yangi parol qo‘yildi: '+pw+'. Yozuvlari joyida.',true)}
+  catch(x){tkReset();tkSay(x&&x.adm?x.message:'Bajarilmadi. Qayta urinib ko‘ring.')}finally{b.disabled=false}};
+$('tkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(ADM.last);$('tkCopy').textContent='✅ Nusxalandi, Telegram’da yuboring'}catch(e){$('tkCopy').textContent='Nusxalanmadi, qo‘lda yozib oling'}setTimeout(()=>{$('tkCopy').textContent='Login va parolni nusxalash'},2500)};
+$('tkDel').onclick=async()=>{const b=$('tkDel');if(b.textContent!=='Rostdan o‘chiraymi?'){b.textContent='Rostdan o‘chiraymi?';return}try{await ADM.db(s=>s.delete('sa'))}catch(e){}ADM.k=ADM.t=null;tkShow(true);tkSay('Kalit shu telefondan o‘chirildi.',true)};
 const late=()=>setTimeout(()=>{if(document.hidden&&owner&&!QULF.busy)lockNow()},1200);
 async function bioSet(m){
   if(QULF.busy)return;QULF.busy=true;const t=$('bioMsg'),off=QULF.has(m),f=m==='y';t.style.color='';t.textContent=f?'':'Telefon so‘raganini tasdiqlang…';
@@ -402,6 +462,8 @@ $('setBtn').onclick=()=>{const v=$('setBox').hidden;setShow(v);if(v)scrollTo({to
 if(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(v=>{QULF.ok=!!v;bioUi()}).catch(()=>{});
 // aw: odam ilovadan haqiqatan chiqqan (telefonning PIN oynasi yoki kamera ruxsati emas)
 document.addEventListener('visibilitychange',()=>{
+  // kalit faylini tanlash oynasi chiqish hisoblanmaydi (2 daqiqagacha)
+  if(document.hidden&&QULF.pick)return;if(QULF.pick){const o=Date.now()-QULF.pick>12e4;QULF.pick=0;if(!o)return;lockNow();QULF.aw=true}
   if(document.hidden){QULF.aw=!QULF.busy||!!YUZ.st;if(!QULF.busy)lockNow();return}
   if(!QULF.aw)return;if(!QULF.locked||!QULF.on()){QULF.aw=false;return}
   let n=0;const go=()=>{if(document.hidden)return;if((QULF.busy||!document.hasFocus())&&n++<20)return setTimeout(go,200);QULF.aw=false;QULF.nx=null;bioOpen(true)};setTimeout(go,300)});
