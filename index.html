@@ -81,6 +81,7 @@ body:not(.owner) #auth>*{width:100%;max-width:340px}body:not(.owner) #auth .lk{w
 body:not(.owner) #auth button:not(#eye){background:#fff;color:#2a37a8}body:not(.owner) #auth .err{color:#ffd0d8;text-align:center}
 .lk,.lt,.ls{display:none}body:not(.owner) #auth .lk,body:not(.owner) #auth .lt,body:not(.owner) #auth .ls{display:block}
 .chr{display:flex;align-items:flex-end;gap:8px;height:150px;padding:6px 2px 0}.chr .bc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}.chr .bs{display:flex;align-items:flex-end;gap:3px;width:100%;flex:1;justify-content:center}.chr .b1,.chr .b2{width:42%;max-width:26px;border-radius:6px 6px 2px 2px;min-height:2px}.chr .b1{background:#3b4cca}.chr .b2{background:#f59e0b}.chr .bl{font-size:11px;margin-top:5px;opacity:.75}.chr .bv{font-size:10px;opacity:.8;margin-bottom:3px;white-space:nowrap}
+.kz{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.kz .cz{display:none;stroke-width:2.2}.och .kz .cz{display:block}
 </style>
 <style>
 /* ===== ILOVA RANGLARI: ikkala bo‘lim uchun ===== */
@@ -118,9 +119,9 @@ function RANG(p){if(!RANGLAR.some(x=>x[0]===p))p='kok';document.documentElement.
 <p id="bioMsg" class="err" role="status"></p>
 <button type="button" class="s" id="pwBtn" aria-expanded="false" aria-controls="pwBox">🔑 Parolni o‘zgartirish</button>
 <form id="pwBox" hidden>
-  <div class="pw"><input id="pwOld" type="password" placeholder="Hozirgi parol" autocomplete="current-password" required><button type="button" class="eyeb" data-t="pwOld" aria-label="Ko‘rsatish">👁</button></div>
-  <div class="pw"><input id="pwNew" type="password" placeholder="Yangi parol (kamida 6 belgi)" autocomplete="new-password" required><button type="button" class="eyeb" data-t="pwNew" aria-label="Ko‘rsatish">👁</button></div>
-  <div class="pw"><input id="pwNew2" type="password" placeholder="Yangi parolni takrorlang" autocomplete="new-password" required><button type="button" class="eyeb" data-t="pwNew2" aria-label="Ko‘rsatish">👁</button></div>
+  <div class="pw"><input id="pwOld" type="password" placeholder="Hozirgi parol" autocomplete="current-password" required><button type="button" class="eyeb" data-t="pwOld" aria-label="Ko‘rsatish"><svg class="kz" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="cz" d="M4 4l16 16"/></svg></button></div>
+  <div class="pw"><input id="pwNew" type="password" placeholder="Yangi parol (kamida 6 belgi)" autocomplete="new-password" required><button type="button" class="eyeb" data-t="pwNew" aria-label="Ko‘rsatish"><svg class="kz" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="cz" d="M4 4l16 16"/></svg></button></div>
+  <div class="pw"><input id="pwNew2" type="password" placeholder="Yangi parolni takrorlang" autocomplete="new-password" required><button type="button" class="eyeb" data-t="pwNew2" aria-label="Ko‘rsatish"><svg class="kz" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="cz" d="M4 4l16 16"/></svg></button></div>
   <button>Parolni saqlash</button><button type="button" class="s" id="pwNo">Bekor qilish</button><p id="pwMsg" class="err" role="status"></p></form>
 <button type="button" class="s" id="tkBtn" aria-expanded="false" aria-controls="tkBox">👥 Boshqalarning parolini tiklash</button>
 <div id="tkBox" hidden>
@@ -136,7 +137,7 @@ function RANG(p){if(!RANGLAR.some(x=>x[0]===p))p='kok';document.documentElement.
 <form id="auth" class="card" hidden>
   <img src="icon-192.png" alt="" class="lk"><h2 class="lt">Oybekning oylik rasxodi</h2><p class="ls" id="lsT">Faqat egasi kira oladi</p>
   <input id="login" placeholder="Login" required autocomplete="username">
-  <div class="pw"><input id="pass" type="password" placeholder="Parol" required autocomplete="current-password"><button type="button" id="eye" aria-label="Parolni ko‘rsatish">👁</button></div>
+  <div class="pw"><input id="pass" type="password" placeholder="Parol" required autocomplete="current-password"><button type="button" id="eye" aria-label="Parolni ko‘rsatish"><svg class="kz" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="cz" d="M4 4l16 16"/></svg></button></div>
   <button>Kirish</button><p id="authErr" class="err"></p>
 </form>
 <!-- Eski Byudjet bo‘limi: ekranda ko‘rinmaydi, yozuvlari Firebase’da saqlanadi -->
@@ -302,7 +303,7 @@ $('month').value=today.slice(0,7);$('date').value=today;
 for(const k in CATS){const o=document.createElement('option');o.value=k;o.textContent=CATS[k][0]+' '+CATS[k][1];$('cat').append(o)}
 const num=v=>+String(v).replace(/\D/g,'');
 document.querySelectorAll('.num').forEach(i=>i.oninput=()=>{i.value=i.value.replace(/\D/g,'').slice(0,12).replace(/\B(?=(\d{3})+(?!\d))/g,' ')});
-$('eye').onclick=()=>{const t=$('pass').type==='password';$('pass').type=t?'text':'password';$('eye').textContent=t?'🙈':'👁'};
+$('eye').onclick=()=>{const t=$('pass').type==='password';$('pass').type=t?'text':'password';$('eye').classList.toggle('och',t);$('eye').setAttribute('aria-label',t?'Parolni yashirish':'Parolni ko‘rsatish')};
 
 const L=k=>Object.entries(data[k]||{});
 const M=()=>$('month').value;
@@ -599,7 +600,7 @@ const XAR=(()=>{const OY='Oylik';let off=0,edit=null,cat='ovqat',kind=OY,arm=nul
 oRender();
 
 // Parolni o'zgartirish (Firebase): joriy parolni tasdiqlab, yangisini qo'yadi
-document.querySelectorAll('.eyeb').forEach(b=>b.onclick=()=>{const i=$(b.dataset.t);i.type=i.type==='password'?'text':'password'});
+document.querySelectorAll('.eyeb').forEach(b=>b.onclick=()=>{const i=$(b.dataset.t);const t=i.type==='password';i.type=t?'text':'password';b.classList.toggle('och',t);b.setAttribute('aria-label',t?'Yashirish':'Ko‘rsatish')});
 $('pwBtn').onclick=()=>pwShow($('pwBox').hidden);
 $('pwNo').onclick=()=>pwShow(false);
 $('pwBox').onsubmit=async e=>{e.preventDefault();const m=$('pwMsg');m.style.color='';const o=$('pwOld').value,n=$('pwNew').value;
@@ -630,7 +631,7 @@ $('debtForm').onsubmit=e=>{e.preventDefault();const a=num($('damt').value);if(!n
 </script>
 <script>
 // ADIL GROUP xodim hisobi: faqat o'qiydi (faqat o'zining hisobi), parol saqlanmaydi
-const ADIL={url:"https://rccerxpqvwuchkfnkwhj.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJjY2VyeHBxdnd1Y2hrZm5rd2hqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NTE1MTYsImV4cCI6MjExMzMyNzUxNn0.d3nq-TBKu5pwbueXFkA5Clb3ZYUC3-0nj0wZSdvmzjE"};
+const ADIL={url:"https://rccerxpqvwuchkfnkwhj.supabase.co",key:"sb_publishable_4x7jgh7aGDDw4diwDUz_UA_fU3xijcG"};
 let AS=null,AD=null;
 function adilLock(){
   if(AS){try{AS.auth.signOut()}catch(e){}}
